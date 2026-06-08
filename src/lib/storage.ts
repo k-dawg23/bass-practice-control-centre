@@ -11,6 +11,7 @@ export function createDefaultState(): AppState {
     items: imported.items,
     scheduleEntries: imported.scheduleEntries,
     progressById: imported.progressById,
+    completedEntryIds: [],
     dayProgress: {},
     importSummary: imported.summary,
   };
@@ -63,6 +64,7 @@ type LegacyContentItem = ContentItem & {
 type LegacyAppState = Omit<AppState, "scheduleEntries" | "items"> & {
   items: LegacyContentItem[];
   scheduleEntries?: ScheduleEntry[];
+  completedEntryIds?: string[];
 };
 
 function inferSortOrder(item: LegacyContentItem, index: number): number {
@@ -95,6 +97,7 @@ function normalizeState(state: AppState | LegacyAppState): AppState {
     return {
       ...(state as AppState),
       items: normalizedItems,
+      completedEntryIds: Array.isArray((state as AppState).completedEntryIds) ? (state as AppState).completedEntryIds : [],
     };
   }
 
@@ -123,6 +126,7 @@ function normalizeState(state: AppState | LegacyAppState): AppState {
     ...state,
     items: [...itemsById.values()].sort((left, right) => left.sortOrder - right.sortOrder || left.lessonTitle.localeCompare(right.lessonTitle)),
     scheduleEntries,
+    completedEntryIds: Array.isArray(state.completedEntryIds) ? state.completedEntryIds : [],
   };
 }
 

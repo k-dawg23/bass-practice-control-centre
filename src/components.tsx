@@ -85,6 +85,7 @@ export function LessonCard({
   item,
   progress,
   compact = false,
+  scheduledComplete = false,
   onStatusChange,
   onNotesChange,
   onMarkPractised,
@@ -92,17 +93,20 @@ export function LessonCard({
   item: ContentItem;
   progress: ItemProgress;
   compact?: boolean;
+  scheduledComplete?: boolean;
   onStatusChange: (status: LessonStatus) => void;
   onNotesChange: (notes: string) => void;
   onMarkPractised: () => void;
 }) {
+  const displayStatus = scheduledComplete ? "complete" : progress.status;
+
   return (
     <article className={compact ? "lesson-card compact" : "lesson-card"}>
       <div className="lesson-card-topline">
         <div>
           <div className="eyebrow-row">
             <span className="pill">{item.skillArea}</span>
-            <StatusBadge status={progress.status} />
+            <StatusBadge status={displayStatus} />
           </div>
           <h3>{item.lessonTitle}</h3>
           <p className="meta-line">
@@ -117,7 +121,7 @@ export function LessonCard({
       <div className="lesson-card-grid">
         <label className="field">
           <span>Status</span>
-          <select value={progress.status} onChange={(event) => onStatusChange(event.target.value as LessonStatus)}>
+          <select value={displayStatus} onChange={(event) => onStatusChange(event.target.value as LessonStatus)}>
             {STATUS_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}

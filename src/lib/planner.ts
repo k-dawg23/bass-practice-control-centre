@@ -1,14 +1,14 @@
 import { DAY_LABELS, WEEKLY_FOCUS } from "../constants";
 import type { ContentItem, PlannedDay, ScheduleEntry } from "../types";
 
-export function getCurrentWeek(scheduleEntries: ScheduleEntry[], completedIds: Set<string>) {
+export function getCurrentWeek(scheduleEntries: ScheduleEntry[], completedEntryIds: Set<string>) {
   const plannedWeeks = scheduleEntries.map((entry) => entry.week);
 
   const maxWeek = plannedWeeks.length > 0 ? Math.max(...plannedWeeks) : 1;
 
   for (let week = 1; week <= maxWeek; week += 1) {
     const weekEntries = scheduleEntries.filter((entry) => entry.week === week);
-    if (weekEntries.some((entry) => !completedIds.has(entry.itemId))) {
+    if (weekEntries.some((entry) => !completedEntryIds.has(entry.id))) {
       return week;
     }
   }
@@ -16,25 +16,19 @@ export function getCurrentWeek(scheduleEntries: ScheduleEntry[], completedIds: S
   return 1;
 }
 
-export function getRecommendedItem(
+export function getRecommendedEntry(
   itemsById: Map<string, ContentItem>,
   scheduleEntries: ScheduleEntry[],
-  completedIds: Set<string>,
+  completedEntryIds: Set<string>,
 ) {
   for (const entry of scheduleEntries) {
-    if (completedIds.has(entry.itemId)) {
+    if (completedEntryIds.has(entry.id)) {
       continue;
     }
 
     const item = itemsById.get(entry.itemId);
     if (item?.type === "lesson") {
-      return item;
-    }
-  }
-
-  for (const item of itemsById.values()) {
-    if (item.type === "lesson" && !completedIds.has(item.id)) {
-      return item;
+      return entry;
     }
   }
 

@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from "react";
+
 import { WEEKLY_FOCUS } from "./constants";
 import { LessonCard, SectionCard, StatusBadge } from "./components";
 import { getPlannedDays } from "./lib/planner";
@@ -21,33 +23,46 @@ function songTitleOrder(item: ContentItem) {
 }
 
 export function TodayView({
+  recommendedEntryId,
   recommendedItem,
   weekItems,
+  selectedFocusEntryId,
   currentWeek,
   todayKey,
   dayProgress,
   appState,
+  completedEntryIds,
+  onSelectFocusEntry,
+  onStepFocus,
   onToggleChecklist,
   onDayNotesChange,
   onStatusChange,
   onItemNotesChange,
   onMarkPractised,
 }: {
+  recommendedEntryId: string | null;
   recommendedItem: ContentItem | null;
   weekItems: PlannedItem[];
+  selectedFocusEntryId: string | null;
   currentWeek: number;
   todayKey: string;
   dayProgress: DayProgress;
   appState: AppState;
+  completedEntryIds: Set<string>;
+  onSelectFocusEntry: (entryId: string) => void;
+  onStepFocus: (direction: -1 | 1) => void;
   onToggleChecklist: (entry: string) => void;
   onDayNotesChange: (notes: string) => void;
-  onStatusChange: (itemId: string, status: ItemProgress["status"]) => void;
+  onStatusChange: (entryId: string, itemId: string, status: ItemProgress["status"]) => void;
   onItemNotesChange: (itemId: string, notes: string) => void;
   onMarkPractised: (itemId: string) => void;
 }) {
   const focus = WEEKLY_FOCUS[currentWeek];
   const todayItems = weekItems.filter((item) => item.day === getCurrentDayNumber());
   const practiceItems = todayItems.length > 0 ? todayItems : weekItems.slice(0, 3);
+  const selectedFocusItem = practiceItems.find((item) => item.entryId === selectedFocusEntryId) ?? practiceItems[0] ?? null;
+  const selectedFocusProgress = selectedFocusItem ? getProgress(appState.progressById, selectedFocusItem.item.id) : null;
+  const recommendedProgress = recommendedItem ? getProgress(appState.progressById, recommendedItem.id) : null;
 
   return (
     <div className="view-grid">
@@ -60,8 +75,9 @@ export function TodayView({
         {recommendedItem ? (
           <LessonCard
             item={recommendedItem}
-            progress={getProgress(appState.progressById, recommendedItem.id)}
-            onStatusChange={(status) => onStatusChange(recommendedItem.id, status)}
+            progress={recommendedProgress ?? getProgress(appState.progressById, recommendedItem.id)}
+            scheduledComplete={recommendedEntryId ? completedEntryIds.has(recommendedEntryId) : false}
+            onStatusChange={(status) => recommendedEntryId && onStatusChange(recommendedEntryId, recommendedItem.id, status)}
             onNotesChange={(notes) => onItemNotesChange(recommendedItem.id, notes)}
             onMarkPractised={() => onMarkPractised(recommendedItem.id)}
           />
@@ -89,14 +105,55 @@ export function TodayView({
         </SectionCard>
 
         <SectionCard title="Current focus" subtitle="Songs and practice items for the active week">
-          <ul className="focus-list">
+          <div className="focus-carousel-header">
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => onStepFocus(-1)}
+              disabled={practiceItems.length <= 1}
+            >
+              Previous
+            </button>
+            <span className="week-chip">
+              {practiceItems.length > 0
+                ? `${Math.max(practiceItems.findIndex((item) => item.entryId === selectedFocusItem?.entryId), 0) + 1} / ${practiceItems.length}`
+                : "No items"}
+            </span>
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => onStepFocus(1)}
+              disabled={practiceItems.length <= 1}
+            >
+              Next
+            </button>
+          </div>
+          <ul className="focus-list selectable">
             {practiceItems.map((item) => (
               <li key={item.entryId}>
-                <strong>{item.item.lessonTitle}</strong>
-                <span>{item.item.skillArea}</span>
+                <button
+                  type="button"
+                  className={item.entryId === selectedFocusItem?.entryId ? "focus-item-button active" : "focus-item-button"}
+                  onClick={() => onSelectFocusEntry(item.entryId)}
+                >
+                  <strong>{item.item.lessonTitle}</strong>
+                  <span className="focus-item-meta">{item.item.skillArea}</span>
+                  <StatusBadge status={completedEntryIds.has(item.entryId) ? "complete" : getProgress(appState.progressById, item.item.id).status} />
+                </button>
               </li>
             ))}
           </ul>
+          {selectedFocusItem && selectedFocusProgress ? (
+            <LessonCard
+              item={selectedFocusItem.item}
+              progress={selectedFocusProgress}
+              compact
+              scheduledComplete={completedEntryIds.has(selectedFocusItem.entryId)}
+              onStatusChange={(status) => onStatusChange(selectedFocusItem.entryId, selectedFocusItem.item.id, status)}
+              onNotesChange={(notes) => onItemNotesChange(selectedFocusItem.item.id, notes)}
+              onMarkPractised={() => onMarkPractised(selectedFocusItem.item.id)}
+            />
+          ) : null}
           <label className="field">
             <span>Daily notes</span>
             <textarea
@@ -123,15 +180,46 @@ export function WeeklyPlanView({
   selectedWeek,
   onSelectWeek,
   progressById,
+  completedEntryIds,
+  onStatusChange,
+  onItemNotesChange,
+  onMarkPractised,
 }: {
   plannedItems: PlannedItem[];
   currentWeek: number;
   selectedWeek: number;
   onSelectWeek: (week: number) => void;
   progressById: AppState["progressById"];
+  completedEntryIds: Set<string>;
+  onStatusChange: (entryId: string, itemId: string, status: ItemProgress["status"]) => void;
+  onItemNotesChange: (itemId: string, notes: string) => void;
+  onMarkPractised: (itemId: string) => void;
 }) {
   const days = getPlannedDays(selectedWeek);
   const focus = WEEKLY_FOCUS[selectedWeek];
+  const [selectedEntryId, setSelectedEntryId] = useState<string | null>(null);
+  const detailCardRef = useRef<HTMLDivElement | null>(null);
+  const selectedItem = plannedItems.find((item) => item.entryId === selectedEntryId && item.week === selectedWeek) ?? null;
+
+  useEffect(() => {
+    if (selectedItem) {
+      return;
+    }
+
+    setSelectedEntryId(null);
+  }, [selectedItem]);
+
+  useEffect(() => {
+    if (!selectedItem || !detailCardRef.current) {
+      return;
+    }
+
+    detailCardRef.current.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+      inline: "nearest",
+    });
+  }, [selectedItem]);
 
   return (
     <SectionCard
@@ -158,19 +246,24 @@ export function WeeklyPlanView({
           const dayItems = plannedItems.filter((item) => item.week === selectedWeek && item.day === day.day);
           return (
             <article key={day.dateKey} className="day-column">
-              <header>
+              <header className="day-header">
                 <h3>{day.label}</h3>
-                <p>{day.focus.title}</p>
               </header>
               <ul>
                 {dayItems.length > 0 ? (
                   dayItems.map((item) => (
-                    <li key={item.entryId}>
-                      <div>
-                        <strong>{item.item.lessonTitle}</strong>
-                        <span>{item.item.course}</span>
-                      </div>
-                      <StatusBadge status={getProgress(progressById, item.item.id).status} />
+                    <li key={item.entryId} className={item.entryId === selectedEntryId ? "plan-item active" : "plan-item"}>
+                      <button
+                        type="button"
+                        className={item.entryId === selectedEntryId ? "plan-item-button active" : "plan-item-button"}
+                        onClick={() => setSelectedEntryId(item.entryId)}
+                      >
+                        <div className="plan-item-copy">
+                          <strong>{item.item.lessonTitle}</strong>
+                          <span>{item.item.course}</span>
+                        </div>
+                        <StatusBadge status={completedEntryIds.has(item.entryId) ? "complete" : getProgress(progressById, item.item.id).status} />
+                      </button>
                     </li>
                   ))
                 ) : (
@@ -181,6 +274,30 @@ export function WeeklyPlanView({
           );
         })}
       </div>
+      {selectedItem ? (
+        <div ref={detailCardRef} className="detail-card-shell">
+          <div className="detail-card-header">
+            <div>
+              <h3>{selectedItem.item.lessonTitle}</h3>
+              <p>
+                Week {selectedItem.week}
+                {selectedItem.day ? `, day ${selectedItem.day}` : ""}
+              </p>
+            </div>
+            <button type="button" className="secondary-button" onClick={() => setSelectedEntryId(null)}>
+              Close
+            </button>
+          </div>
+          <LessonCard
+            item={selectedItem.item}
+            progress={getProgress(progressById, selectedItem.item.id)}
+            scheduledComplete={completedEntryIds.has(selectedItem.entryId)}
+            onStatusChange={(status) => onStatusChange(selectedItem.entryId, selectedItem.item.id, status)}
+            onNotesChange={(notes) => onItemNotesChange(selectedItem.item.id, notes)}
+            onMarkPractised={() => onMarkPractised(selectedItem.item.id)}
+          />
+        </div>
+      ) : null}
     </SectionCard>
   );
 }
@@ -283,10 +400,12 @@ export function ProgressView({
   items,
   plannedItems,
   progressById,
+  completedEntryIds,
 }: {
   items: ContentItem[];
   plannedItems: PlannedItem[];
   progressById: AppState["progressById"];
+  completedEntryIds: Set<string>;
 }) {
   const totals = {
     lessons: items.filter((item) => item.type === "lesson").length,
@@ -297,7 +416,7 @@ export function ProgressView({
 
   const weekSummary = Array.from({ length: 12 }, (_, index) => index + 1).map((week) => {
     const weekItems = plannedItems.filter((item) => item.week === week);
-    const completed = weekItems.filter((item) => getProgress(progressById, item.item.id).status === "complete").length;
+    const completed = weekItems.filter((item) => completedEntryIds.has(item.entryId)).length;
     return {
       week,
       total: weekItems.length,

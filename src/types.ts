@@ -53,6 +53,7 @@ export interface AppState {
   items: ContentItem[];
   scheduleEntries: ScheduleEntry[];
   progressById: Record<string, ItemProgress>;
+  completedEntryIds: string[];
   dayProgress: Record<string, DayProgress>;
   importSummary: ImportSummary | null;
 }

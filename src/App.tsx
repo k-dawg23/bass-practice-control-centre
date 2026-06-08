@@ -1,7 +1,7 @@
 import { startTransition, useEffect, useMemo, useRef, useState } from "react";
 
 import { Shell } from "./components";
-import { groupCourses, getCurrentWeek, getRecommendedItem } from "./lib/planner";
+import { groupCourses, getCurrentWeek, getRecommendedEntry } from "./lib/planner";
 import { parseCsvContent } from "./lib/csv";
 import { clearState, createDefaultState, loadState, saveState, updateDayProgress, updateProgress } from "./lib/storage";
 import {
@@ -78,15 +78,7 @@ function App() {
 
   const state = appState ?? fallbackState;
 
-  const completedIds = useMemo(
-    () =>
-      new Set(
-        Object.entries(state.progressById)
-          .filter(([, progress]) => progress.status === "complete")
-          .map(([id]) => id),
-      ),
-    [state.progressById],
-  );
+  const completedEntryIds = useMemo(() => new Set(state.completedEntryIds), [state.completedEntryIds]);
 
   const itemsById = useMemo(() => new Map(state.items.map((item) => [item.id, item])), [state.items]);
   const plannedItems = useMemo<PlannedItem[]>(
@@ -109,21 +101,47 @@ function App() {
         .filter((entry): entry is PlannedItem => entry !== null),
     [itemsById, state.scheduleEntries],
   );
-  const currentWeek = useMemo(() => getCurrentWeek(state.scheduleEntries, completedIds), [state.scheduleEntries, completedIds]);
-  const recommendedItem = useMemo(
-    () => getRecommendedItem(itemsById, state.scheduleEntries, completedIds),
-    [itemsById, state.scheduleEntries, completedIds],
+  const currentWeek = useMemo(
+    () => getCurrentWeek(state.scheduleEntries, completedEntryIds),
+    [state.scheduleEntries, completedEntryIds],
   );
+  const recommendedEntry = useMemo(
+    () => getRecommendedEntry(itemsById, state.scheduleEntries, completedEntryIds),
+    [itemsById, state.scheduleEntries, completedEntryIds],
+  );
+  const recommendedItem = recommendedEntry ? itemsById.get(recommendedEntry.itemId) ?? null : null;
   const groupedCourses = useMemo(() => groupCourses(state.items), [state.items]);
   const songs = useMemo(() => state.items.filter((item) => item.type === "song"), [state.items]);
-  const weekItems = useMemo(() => plannedItems.filter((item) => item.week === currentWeek), [plannedItems, currentWeek]);
+  const weekItems = useMemo(
+    () =>
+      plannedItems
+        .filter((item) => item.week === currentWeek)
+        .sort((left, right) => (left.day ?? 99) - (right.day ?? 99) || left.sortOrder - right.sortOrder),
+    [plannedItems, currentWeek],
+  );
   const todayNumber = getTodayNumber();
   const todayKey = `${currentWeek}-${todayNumber}`;
   const dayProgress = state.dayProgress[todayKey] ?? { completedChecklist: [], notes: "" };
+  const todayPracticeItems = useMemo(() => {
+    const items = weekItems.filter((item) => item.day === todayNumber);
+    return items.length > 0 ? items : weekItems.slice(0, 3);
+  }, [todayNumber, weekItems]);
+  const [selectedFocusEntryId, setSelectedFocusEntryId] = useState<string | null>(null);
 
   useEffect(() => {
     setSelectedWeek(currentWeek);
   }, [currentWeek]);
+
+  useEffect(() => {
+    if (todayPracticeItems.length === 0) {
+      setSelectedFocusEntryId(null);
+      return;
+    }
+
+    if (!selectedFocusEntryId || !todayPracticeItems.some((item) => item.entryId === selectedFocusEntryId)) {
+      setSelectedFocusEntryId(todayPracticeItems[0].entryId);
+    }
+  }, [selectedFocusEntryId, todayPracticeItems]);
 
   if (!appState) {
     return (
@@ -146,6 +164,31 @@ function App() {
         ...safeCurrent,
         progressById: updateProgress(safeCurrent.progressById, itemId, {
           status,
+          lastPractised: new Date().toISOString().slice(0, 10),
+        }),
+      };
+    });
+  };
+
+  const setEntryStatus = (entryId: string, itemId: string, status: LessonStatus) => {
+    setAppState((current) => {
+      const safeCurrent = current ?? fallbackState;
+      const nextCompletedEntryIds =
+        status === "complete"
+          ? safeCurrent.completedEntryIds.includes(entryId)
+            ? safeCurrent.completedEntryIds
+            : [...safeCurrent.completedEntryIds, entryId]
+          : safeCurrent.completedEntryIds.filter((completedEntryId) => completedEntryId !== entryId);
+      const itemEntryIds = safeCurrent.scheduleEntries.filter((entry) => entry.itemId === itemId).map((entry) => entry.id);
+      const allScheduledOccurrencesComplete =
+        itemEntryIds.length > 0 && itemEntryIds.every((scheduledEntryId) => nextCompletedEntryIds.includes(scheduledEntryId));
+      const nextItemStatus = status === "complete" ? (allScheduledOccurrencesComplete ? "complete" : "in-progress") : status;
+
+      return {
+        ...safeCurrent,
+        completedEntryIds: nextCompletedEntryIds,
+        progressById: updateProgress(safeCurrent.progressById, itemId, {
+          status: nextItemStatus,
           lastPractised: new Date().toISOString().slice(0, 10),
         }),
       };
@@ -216,6 +259,7 @@ function App() {
             items: imported.items,
             scheduleEntries: imported.scheduleEntries,
             progressById: imported.progressById,
+            completedEntryIds: [],
             importSummary: imported.summary,
           };
         });
@@ -243,15 +287,31 @@ function App() {
       {saveError ? <div className="banner error">{saveError} Your latest changes may not be written to disk yet.</div> : null}
       {activeView === "today" ? (
         <TodayView
+          recommendedEntryId={recommendedEntry?.id ?? null}
           recommendedItem={recommendedItem}
           weekItems={weekItems}
+          selectedFocusEntryId={selectedFocusEntryId}
           currentWeek={currentWeek}
           todayKey={todayKey}
           dayProgress={dayProgress}
           appState={state}
+          completedEntryIds={completedEntryIds}
+          onSelectFocusEntry={setSelectedFocusEntryId}
+          onStepFocus={(direction) => {
+            if (todayPracticeItems.length === 0) {
+              return;
+            }
+
+            const currentIndex = Math.max(
+              0,
+              todayPracticeItems.findIndex((item) => item.entryId === selectedFocusEntryId),
+            );
+            const nextIndex = (currentIndex + direction + todayPracticeItems.length) % todayPracticeItems.length;
+            setSelectedFocusEntryId(todayPracticeItems[nextIndex].entryId);
+          }}
           onToggleChecklist={toggleChecklist}
           onDayNotesChange={setDayNotes}
-          onStatusChange={setStatus}
+          onStatusChange={setEntryStatus}
           onItemNotesChange={setItemNotes}
           onMarkPractised={markPractised}
         />
@@ -264,6 +324,10 @@ function App() {
           selectedWeek={selectedWeek}
           onSelectWeek={setSelectedWeek}
           progressById={state.progressById}
+          completedEntryIds={completedEntryIds}
+          onStatusChange={setEntryStatus}
+          onItemNotesChange={setItemNotes}
+          onMarkPractised={markPractised}
         />
       ) : null}
 
@@ -288,7 +352,12 @@ function App() {
       ) : null}
 
       {activeView === "progress" ? (
-        <ProgressView items={state.items} plannedItems={plannedItems} progressById={state.progressById} />
+        <ProgressView
+          items={state.items}
+          plannedItems={plannedItems}
+          progressById={state.progressById}
+          completedEntryIds={completedEntryIds}
+        />
       ) : null}
 
       {activeView === "settings" ? (
