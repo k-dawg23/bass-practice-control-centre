@@ -1,7 +1,7 @@
 import { WEEKLY_FOCUS } from "./constants";
 import { LessonCard, SectionCard, StatusBadge } from "./components";
 import { getPlannedDays } from "./lib/planner";
-import type { AppState, ContentItem, DayProgress, ItemProgress } from "./types";
+import type { AppState, ContentItem, DayProgress, ItemProgress, PlannedItem } from "./types";
 
 function getProgress(progressById: AppState["progressById"], itemId: string): ItemProgress {
   return progressById[itemId] ?? {
@@ -9,6 +9,15 @@ function getProgress(progressById: AppState["progressById"], itemId: string): It
     notes: "",
     lastPractised: null,
   };
+}
+
+function songTitleOrder(item: ContentItem) {
+  const songMatch = item.lessonTitle.match(/^Song\s+(\d+)\b/i);
+  if (songMatch) {
+    return Number(songMatch[1]);
+  }
+
+  return item.sortOrder;
 }
 
 export function TodayView({
@@ -25,7 +34,7 @@ export function TodayView({
   onMarkPractised,
 }: {
   recommendedItem: ContentItem | null;
-  weekItems: ContentItem[];
+  weekItems: PlannedItem[];
   currentWeek: number;
   todayKey: string;
   dayProgress: DayProgress;
@@ -82,9 +91,9 @@ export function TodayView({
         <SectionCard title="Current focus" subtitle="Songs and practice items for the active week">
           <ul className="focus-list">
             {practiceItems.map((item) => (
-              <li key={item.id}>
-                <strong>{item.lessonTitle}</strong>
-                <span>{item.skillArea}</span>
+              <li key={item.entryId}>
+                <strong>{item.item.lessonTitle}</strong>
+                <span>{item.item.skillArea}</span>
               </li>
             ))}
           </ul>
@@ -109,13 +118,13 @@ function getCurrentDayNumber() {
 }
 
 export function WeeklyPlanView({
-  items,
+  plannedItems,
   currentWeek,
   selectedWeek,
   onSelectWeek,
   progressById,
 }: {
-  items: ContentItem[];
+  plannedItems: PlannedItem[];
   currentWeek: number;
   selectedWeek: number;
   onSelectWeek: (week: number) => void;
@@ -146,7 +155,7 @@ export function WeeklyPlanView({
       <p className="focus-copy">{focus.description}</p>
       <div className="weekly-grid">
         {days.map((day) => {
-          const dayItems = items.filter((item) => item.week === selectedWeek && item.day === day.day);
+          const dayItems = plannedItems.filter((item) => item.week === selectedWeek && item.day === day.day);
           return (
             <article key={day.dateKey} className="day-column">
               <header>
@@ -156,12 +165,12 @@ export function WeeklyPlanView({
               <ul>
                 {dayItems.length > 0 ? (
                   dayItems.map((item) => (
-                    <li key={item.id}>
+                    <li key={item.entryId}>
                       <div>
-                        <strong>{item.lessonTitle}</strong>
-                        <span>{item.course}</span>
+                        <strong>{item.item.lessonTitle}</strong>
+                        <span>{item.item.course}</span>
                       </div>
-                      <StatusBadge status={getProgress(progressById, item.id).status} />
+                      <StatusBadge status={getProgress(progressById, item.item.id).status} />
                     </li>
                   ))
                 ) : (
@@ -244,10 +253,18 @@ export function SongsView({
   onItemNotesChange: (itemId: string, notes: string) => void;
   onMarkPractised: (itemId: string) => void;
 }) {
+  const orderedSongs = [...songs].sort((left, right) => {
+    return (
+      songTitleOrder(left) - songTitleOrder(right) ||
+      left.sortOrder - right.sortOrder ||
+      left.lessonTitle.localeCompare(right.lessonTitle)
+    );
+  });
+
   return (
     <SectionCard title="Songs" subtitle="Keep repertoire separate from course lessons while using the same progress tracking.">
       <div className="lesson-stack">
-        {songs.map((item) => (
+        {orderedSongs.map((item) => (
           <LessonCard
             key={item.id}
             item={item}
@@ -264,9 +281,11 @@ export function SongsView({
 
 export function ProgressView({
   items,
+  plannedItems,
   progressById,
 }: {
   items: ContentItem[];
+  plannedItems: PlannedItem[];
   progressById: AppState["progressById"];
 }) {
   const totals = {
@@ -277,8 +296,8 @@ export function ProgressView({
   };
 
   const weekSummary = Array.from({ length: 12 }, (_, index) => index + 1).map((week) => {
-    const weekItems = items.filter((item) => item.week === week);
-    const completed = weekItems.filter((item) => getProgress(progressById, item.id).status === "complete").length;
+    const weekItems = plannedItems.filter((item) => item.week === week);
+    const completed = weekItems.filter((item) => getProgress(progressById, item.item.id).status === "complete").length;
     return {
       week,
       total: weekItems.length,

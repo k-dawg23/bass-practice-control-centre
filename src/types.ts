@@ -19,7 +19,21 @@ export interface ContentItem {
   skillArea: string;
   difficulty: string;
   estimatedMinutes: number | null;
-  week: number | null;
+  sortOrder: number;
+}
+
+export interface ScheduleEntry {
+  id: string;
+  itemId: string;
+  week: number;
+  day: number | null;
+  sortOrder: number;
+}
+
+export interface PlannedItem {
+  entryId: string;
+  item: ContentItem;
+  week: number;
   day: number | null;
   sortOrder: number;
 }
@@ -37,6 +51,7 @@ export interface DayProgress {
 
 export interface AppState {
   items: ContentItem[];
+  scheduleEntries: ScheduleEntry[];
   progressById: Record<string, ItemProgress>;
   dayProgress: Record<string, DayProgress>;
   importSummary: ImportSummary | null;

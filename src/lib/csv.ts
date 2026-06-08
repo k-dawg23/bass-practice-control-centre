@@ -1,6 +1,6 @@
 import Papa from "papaparse";
 
-import type { ContentItem, CsvRow, ImportError, ImportSummary, ItemProgress } from "../types";
+import type { ContentItem, CsvRow, ImportError, ImportSummary, ItemProgress, ScheduleEntry } from "../types";
 
 const REQUIRED_FIELDS: Array<keyof CsvRow> = [
   "type",
@@ -70,7 +70,12 @@ function validateType(value: string, row: number, errors: ImportError[]) {
   return null;
 }
 
-function buildItem(row: CsvRow, rowNumber: number, errors: ImportError[]): ContentItem | null {
+function buildItem(row: CsvRow, rowNumber: number, errors: ImportError[]): {
+  item: ContentItem;
+  week: number | null;
+  day: number | null;
+  sortOrder: number;
+} | null {
   for (const field of REQUIRED_FIELDS) {
     if (!row[field]?.trim()) {
       errors.push({ row: rowNumber, message: `Missing required field: ${field}.` });
@@ -107,16 +112,19 @@ function buildItem(row: CsvRow, rowNumber: number, errors: ImportError[]): Conte
   ].join(":");
 
   return {
-    id,
-    type,
-    site,
-    course,
-    module,
-    lessonTitle,
-    url: row.url!.trim(),
-    skillArea,
-    difficulty,
-    estimatedMinutes,
+    item: {
+      id,
+      type,
+      site,
+      course,
+      module,
+      lessonTitle,
+      url: row.url!.trim(),
+      skillArea,
+      difficulty,
+      estimatedMinutes,
+      sortOrder: sortOrder ?? 0,
+    },
     week,
     day,
     sortOrder: sortOrder ?? 0,
@@ -129,6 +137,7 @@ export function parseCsvContent(
   existingProgress: Record<string, ItemProgress>,
 ): {
   items: ContentItem[];
+  scheduleEntries: ScheduleEntry[];
   progressById: Record<string, ItemProgress>;
   summary: ImportSummary;
 } {
@@ -139,26 +148,52 @@ export function parseCsvContent(
   });
 
   const errors: ImportError[] = [];
-  const items: ContentItem[] = [];
+  const itemsById = new Map<string, ContentItem>();
+  const scheduleEntries: ScheduleEntry[] = [];
   const progressById: Record<string, ItemProgress> = {};
 
   parsed.data.forEach((row, index) => {
     const rowNumber = index + 2;
-    const item = buildItem(row, rowNumber, errors);
-    if (!item) {
+    const parsedRow = buildItem(row, rowNumber, errors);
+    if (!parsedRow) {
       return;
     }
 
-    items.push(item);
+    const { item, week, day, sortOrder } = parsedRow;
+    if (!itemsById.has(item.id)) {
+      itemsById.set(item.id, item);
+    }
+
     progressById[item.id] = existingProgress[item.id] ?? {
       status: "not-started",
       notes: "",
       lastPractised: null,
     };
+
+    if (week !== null) {
+      scheduleEntries.push({
+        id: `${item.id}::${week}:${day ?? "x"}:${sortOrder}:${rowNumber}`,
+        itemId: item.id,
+        week,
+        day,
+        sortOrder,
+      });
+    }
+  });
+
+  const items = [...itemsById.values()].sort((left, right) => {
+    return (
+      left.sortOrder - right.sortOrder ||
+      left.site.localeCompare(right.site) ||
+      left.course.localeCompare(right.course) ||
+      left.module.localeCompare(right.module) ||
+      left.lessonTitle.localeCompare(right.lessonTitle)
+    );
   });
 
   return {
-    items: [...items].sort((left: ContentItem, right: ContentItem) => {
+    items,
+    scheduleEntries: [...scheduleEntries].sort((left, right) => {
       const leftWeek = left.week ?? 999;
       const rightWeek = right.week ?? 999;
       const leftDay = left.day ?? 999;
@@ -167,12 +202,12 @@ export function parseCsvContent(
         leftWeek - rightWeek ||
         leftDay - rightDay ||
         left.sortOrder - right.sortOrder ||
-        left.lessonTitle.localeCompare(right.lessonTitle)
+        left.id.localeCompare(right.id)
       );
     }),
     progressById,
     summary: {
-      importedCount: items.length,
+      importedCount: parsed.data.length - errors.length,
       skippedCount: errors.length,
       errors,
       importedAt: new Date().toISOString(),

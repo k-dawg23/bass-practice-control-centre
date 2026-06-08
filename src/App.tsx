@@ -12,7 +12,7 @@ import {
   TodayView,
   WeeklyPlanView,
 } from "./views";
-import type { AppState, LessonStatus, ViewName } from "./types";
+import type { AppState, LessonStatus, PlannedItem, ViewName } from "./types";
 
 function App() {
   const [activeView, setActiveView] = useState<ViewName>("today");
@@ -88,11 +88,35 @@ function App() {
     [state.progressById],
   );
 
-  const currentWeek = useMemo(() => getCurrentWeek(state.items, completedIds), [state.items, completedIds]);
-  const recommendedItem = useMemo(() => getRecommendedItem(state.items, completedIds), [state.items, completedIds]);
+  const itemsById = useMemo(() => new Map(state.items.map((item) => [item.id, item])), [state.items]);
+  const plannedItems = useMemo<PlannedItem[]>(
+    () =>
+      state.scheduleEntries
+        .map((entry) => {
+          const item = itemsById.get(entry.itemId);
+          if (!item) {
+            return null;
+          }
+
+          return {
+            entryId: entry.id,
+            item,
+            week: entry.week,
+            day: entry.day,
+            sortOrder: entry.sortOrder,
+          };
+        })
+        .filter((entry): entry is PlannedItem => entry !== null),
+    [itemsById, state.scheduleEntries],
+  );
+  const currentWeek = useMemo(() => getCurrentWeek(state.scheduleEntries, completedIds), [state.scheduleEntries, completedIds]);
+  const recommendedItem = useMemo(
+    () => getRecommendedItem(itemsById, state.scheduleEntries, completedIds),
+    [itemsById, state.scheduleEntries, completedIds],
+  );
   const groupedCourses = useMemo(() => groupCourses(state.items), [state.items]);
   const songs = useMemo(() => state.items.filter((item) => item.type === "song"), [state.items]);
-  const weekItems = useMemo(() => state.items.filter((item) => item.week === currentWeek), [state.items, currentWeek]);
+  const weekItems = useMemo(() => plannedItems.filter((item) => item.week === currentWeek), [plannedItems, currentWeek]);
   const todayNumber = getTodayNumber();
   const todayKey = `${currentWeek}-${todayNumber}`;
   const dayProgress = state.dayProgress[todayKey] ?? { completedChecklist: [], notes: "" };
@@ -190,6 +214,7 @@ function App() {
           return {
             ...safeCurrent,
             items: imported.items,
+            scheduleEntries: imported.scheduleEntries,
             progressById: imported.progressById,
             importSummary: imported.summary,
           };
@@ -234,7 +259,7 @@ function App() {
 
       {activeView === "weekly-plan" ? (
         <WeeklyPlanView
-          items={state.items}
+          plannedItems={plannedItems}
           currentWeek={currentWeek}
           selectedWeek={selectedWeek}
           onSelectWeek={setSelectedWeek}
@@ -262,7 +287,9 @@ function App() {
         />
       ) : null}
 
-      {activeView === "progress" ? <ProgressView items={state.items} progressById={state.progressById} /> : null}
+      {activeView === "progress" ? (
+        <ProgressView items={state.items} plannedItems={plannedItems} progressById={state.progressById} />
+      ) : null}
 
       {activeView === "settings" ? (
         <SettingsView importSummary={state.importSummary} onImportFile={importFile} onReset={resetLocalData} />
