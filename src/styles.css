@@ -679,13 +679,15 @@ code {
     border-bottom-right-radius: 28px;
   }
 
+  .nav-list {
+    display: none;
+  }
+
   .main-panel {
     padding-bottom: 28px;
   }
 
   .mobile-nav {
-    position: sticky;
-    top: 12px;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
@@ -694,7 +696,6 @@ code {
     border-radius: 24px;
     box-shadow: var(--shadow);
     margin-bottom: 18px;
-    z-index: 5;
   }
 
   .mobile-nav-button {
@@ -720,11 +721,7 @@ code {
 
 @media (max-width: 720px) {
   .sidebar {
-    padding-bottom: 24px;
-  }
-
-  .nav-list {
-    display: none;
+    padding-bottom: 20px;
   }
 
   .main-panel {
@@ -850,6 +847,12 @@ code {
   margin-top: 1rem;
 }
 
+.create-schedule-panel {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
 .history-card p,
 .schedule-card p,
 .scheduled-item-row p {
@@ -871,6 +874,14 @@ code {
   gap: 1.25rem;
 }
 
+.schedule-management-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
 .schedule-management-bar p,
 .schedule-builder-toolbar p,
 .overlay-header p,
@@ -880,6 +891,15 @@ code {
 .scheduled-item-meta span {
   margin: 0.25rem 0 0;
   color: var(--muted);
+}
+
+.schedule-feedback {
+  max-width: 340px;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: rgba(78, 127, 190, 0.12);
+  color: #234a79;
+  line-height: 1.45;
 }
 
 .schedule-grid {
@@ -938,10 +958,31 @@ code {
 }
 
 .schedule-builder-toolbar {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
   padding: 0.9rem 1rem;
   border: 1px solid rgba(22, 53, 84, 0.1);
   border-radius: var(--radius-md);
-  background: rgba(22, 53, 84, 0.03);
+  background: rgba(245, 249, 255, 0.92);
+  backdrop-filter: blur(12px);
+}
+
+.schedule-builder-summary {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.schedule-builder-toolbar-actions,
+.week-group-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
 }
 
 .week-groups,
@@ -989,18 +1030,19 @@ code {
   overflow: hidden;
 }
 
-.week-group summary {
-  list-style: none;
-  cursor: pointer;
+.week-group-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.75rem;
   padding: 0.85rem 1rem;
-  font-weight: 700;
+  background: rgba(22, 53, 84, 0.08);
+  border-bottom: 1px solid rgba(22, 53, 84, 0.08);
 }
 
-.week-group summary::-webkit-details-marker {
-  display: none;
+.week-group-header strong {
+  display: block;
+  font-size: 1.02rem;
 }
 
 .week-group-body {
@@ -1026,9 +1068,7 @@ code {
 }
 
 .day-group-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: grid;
   gap: 0.75rem;
   margin: 0;
   padding: 0.8rem 0.85rem;
@@ -1036,9 +1076,35 @@ code {
   border-bottom: 1px solid rgba(22, 53, 84, 0.08);
 }
 
+.day-group-heading {
+  display: grid;
+  gap: 0.1rem;
+  justify-items: start;
+}
+
 .day-group-header strong {
   display: block;
   font-size: 1rem;
+  line-height: 1.15;
+}
+
+.day-group-header span {
+  line-height: 1.2;
+}
+
+.day-group-actions {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 0.45rem;
+}
+
+.day-group-actions .ghost-button.compact {
+  flex: 0 0 auto;
+  min-height: 2.1rem;
+  padding-inline: 0.7rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
 }
 
 .scheduled-item-card {
@@ -1067,20 +1133,29 @@ code {
   padding: 0.9rem 0.85rem;
 }
 
+.empty-slot.compact {
+  align-content: start;
+  min-height: 140px;
+}
+
 .overlay-shell {
   position: fixed;
   inset: 0;
   z-index: 20;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  padding: 2rem 1rem;
+  align-items: center;
+  padding: 1.5rem 1rem;
 }
 
 .overlay-backdrop {
   position: absolute;
   inset: 0;
   background: rgba(7, 20, 36, 0.52);
+}
+
+.overlay-backdrop.darker {
+  background: rgba(7, 20, 36, 0.78);
 }
 
 .overlay-panel {
@@ -1096,12 +1171,63 @@ code {
   width: min(720px, 100%);
 }
 
+.overlay-panel.add-item-panel {
+  width: min(760px, 100%);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  overflow: hidden;
+}
+
 .overlay-header {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
   align-items: flex-start;
   margin-bottom: 1rem;
+}
+
+.overlay-sticky-filters {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: -1rem -1rem 1rem;
+  padding: 1rem;
+  background: rgba(249, 252, 255, 0.96);
+  border-bottom: 1px solid rgba(22, 53, 84, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.overlay-search-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.advanced-filter-toggle-row {
+  display: flex;
+  align-items: center;
+}
+
+.overlay-panel.add-item-panel .overlay-results {
+  min-height: 0;
+  overflow: auto;
+  padding-right: 0.15rem;
+}
+
+.quick-picks-stack,
+.quick-pick-section {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.overlay-helper-copy {
+  margin: 0;
+  color: var(--muted);
+}
+
+.empty-state.compact {
+  padding: 1rem;
 }
 
 @media (max-width: 900px) {
@@ -1118,6 +1244,9 @@ code {
     grid-template-columns: 1fr;
   }
 
+  .schedule-management-bar,
+  .schedule-builder-toolbar,
+  .week-group-header,
   .library-result-card,
   .scheduled-item-card-topline,
   .overlay-header {
@@ -1126,5 +1255,44 @@ code {
 
   .overlay-shell {
     padding: 1rem 0.75rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .overlay-shell {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .overlay-panel.add-item-panel {
+    width: 100%;
+    height: min(100dvh, 100vh);
+    max-height: min(100dvh, 100vh);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .overlay-panel.add-item-panel .overlay-header {
+    margin: 0;
+    padding: 0.95rem 1rem 0.7rem;
+    background: rgba(249, 252, 255, 0.98);
+    border-bottom: 1px solid rgba(22, 53, 84, 0.08);
+  }
+
+  .overlay-panel.add-item-panel .overlay-sticky-filters {
+    margin: 0;
+    padding: 0.85rem 1rem 0.95rem;
+  }
+
+  .planner-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .planner-filters .field-full {
+    grid-column: 1 / -1;
+  }
+
+  .overlay-panel.add-item-panel .overlay-results {
+    padding: 0 1rem 1rem;
   }
 }

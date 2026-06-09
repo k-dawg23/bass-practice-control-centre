@@ -73,6 +73,7 @@ function buildDefaultSchedule(now: string): PracticeSchedule {
     name: "Imported Schedule",
     description: "Migrated from the original single V1 plan.",
     active: true,
+    weekCount: 1,
     createdAt: now,
     updatedAt: now,
   };
@@ -161,8 +162,24 @@ function normalizeSchedules(schedules: PracticeSchedule[] | undefined, fallbackT
     name: schedule.name || `Schedule ${index + 1}`,
     description: schedule.description || "",
     active: schedule.id === activeId || (!schedule.id && index === 0),
+    weekCount: typeof schedule.weekCount === "number" && Number.isFinite(schedule.weekCount) ? Math.max(1, Math.floor(schedule.weekCount)) : 1,
     createdAt: schedule.createdAt || fallbackTimestamp,
     updatedAt: schedule.updatedAt || fallbackTimestamp,
+  }));
+}
+
+function applyScheduleWeekCounts(schedules: PracticeSchedule[], scheduleEntries: ScheduleEntry[]) {
+  const maxWeeksBySchedule = new Map<string, number>();
+
+  for (const entry of scheduleEntries) {
+    const week = entry.week ?? 1;
+    const existing = maxWeeksBySchedule.get(entry.scheduleId) ?? 1;
+    maxWeeksBySchedule.set(entry.scheduleId, Math.max(existing, week));
+  }
+
+  return schedules.map((schedule) => ({
+    ...schedule,
+    weekCount: Math.max(schedule.weekCount || 1, maxWeeksBySchedule.get(schedule.id) ?? 1),
   }));
 }
 
@@ -275,9 +292,10 @@ export function normalizeState(state: AppState | LegacyAppState): AppState {
   const items = (state.items as LegacyContentItem[])
     .map((item, index) => normalizeItem(item, index))
     .sort((left, right) => left.sortOrder - right.sortOrder || left.lessonTitle.localeCompare(right.lessonTitle));
-  const schedules = normalizeSchedules((state as LegacyAppState).schedules, now);
-  const normalizedEntries = normalizeScheduleEntries(state, items, schedules);
-  const scheduleEntries = normalizedEntries.length > 0 ? normalizedEntries : recoverScheduleEntries(items, schedules);
+  const normalizedSchedules = normalizeSchedules((state as LegacyAppState).schedules, now);
+  const normalizedEntries = normalizeScheduleEntries(state, items, normalizedSchedules);
+  const scheduleEntries = normalizedEntries.length > 0 ? normalizedEntries : recoverScheduleEntries(items, normalizedSchedules);
+  const schedules = applyScheduleWeekCounts(normalizedSchedules, scheduleEntries);
 
   return {
     items,

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { DAY_LABELS, WEEKLY_FOCUS } from "./constants";
 import { LessonCard, SectionCard, StatusBadge } from "./components";
@@ -36,6 +37,14 @@ function songTitleOrder(item: ContentItem) {
 function getCurrentDayNumber() {
   const today = new Date().getDay();
   return today === 0 ? 7 : today;
+}
+
+function renderOverlay(content: React.ReactNode) {
+  if (typeof document === "undefined") {
+    return null;
+  }
+
+  return createPortal(content, document.body);
 }
 
 function FilterToolbar({
@@ -617,6 +626,7 @@ export function SchedulesView({
   onCreateSchedule,
   onUpdateSchedule,
   onSetActiveSchedule,
+  onAddScheduleWeek,
   onUpsertScheduleEntry,
   onUpdateScheduleEntry,
   onRemoveScheduleEntry,
@@ -629,9 +639,10 @@ export function SchedulesView({
   items: ContentItem[];
   scheduleEntries: PlannedItem[];
   progressById: AppState["progressById"];
-  onCreateSchedule: (name: string, description: string) => void;
+  onCreateSchedule: (name: string, description: string) => string;
   onUpdateSchedule: (scheduleId: string, patch: { name: string; description: string }) => void;
   onSetActiveSchedule: (scheduleId: string) => void;
+  onAddScheduleWeek: (scheduleId: string) => number;
   onUpsertScheduleEntry: (
     scheduleId: string,
     itemId: string,
@@ -646,18 +657,7 @@ export function SchedulesView({
   onClearScheduleDay: (scheduleId: string, week: number, day: number) => void;
   onRenumberScheduleDay: (scheduleId: string, week: number, day: number) => void;
 }) {
-  const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
-  const [builderScheduleId, setBuilderScheduleId] = useState<string | null>(activeScheduleId);
-  const builderSchedule = schedules.find((schedule) => schedule.id === builderScheduleId) ?? null;
-  const builderScheduleEntries = scheduleEntries
-    .filter((entry) => entry.scheduleId === builderScheduleId)
-    .sort((left, right) => (left.week ?? 99) - (right.week ?? 99) || (left.day ?? 99) - (right.day ?? 99) || left.sortOrder - right.sortOrder);
-  const [selectedEntryId, setSelectedEntryId] = useState<string | null>(builderScheduleEntries[0]?.entryId ?? null);
-  const [drawerTarget, setDrawerTarget] = useState<{ week: number; day: number } | null>(null);
-  const [showAddDrawer, setShowAddDrawer] = useState(false);
-  const [showEditDrawer, setShowEditDrawer] = useState(false);
-  const [libraryFilters, setLibraryFilters] = useState({
+  const defaultLibraryFilters = {
     search: "",
     type: "",
     site: "",
@@ -666,8 +666,29 @@ export function SchedulesView({
     skillArea: "",
     difficulty: "",
     favouritesOnly: false,
-  });
+  };
+  const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
+  const [showCreateScheduleForm, setShowCreateScheduleForm] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [builderScheduleId, setBuilderScheduleId] = useState<string | null>(activeScheduleId);
+  const builderSchedule = schedules.find((schedule) => schedule.id === builderScheduleId) ?? null;
+  const builderScheduleEntries = useMemo(
+    () =>
+      scheduleEntries
+        .filter((entry) => entry.scheduleId === builderScheduleId)
+        .sort((left, right) => (left.week ?? 99) - (right.week ?? 99) || (left.day ?? 99) - (right.day ?? 99) || left.sortOrder - right.sortOrder),
+    [builderScheduleId, scheduleEntries],
+  );
+  const [selectedEntryId, setSelectedEntryId] = useState<string | null>(builderScheduleEntries[0]?.entryId ?? null);
+  const [drawerTarget, setDrawerTarget] = useState<{ week: number; day: number; allowDayChange: boolean } | null>(null);
+  const [showAddDrawer, setShowAddDrawer] = useState(false);
+  const [showEditDrawer, setShowEditDrawer] = useState(false);
+  const [hasLoadedSearchResults, setHasLoadedSearchResults] = useState(false);
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
+  const [libraryFilters, setLibraryFilters] = useState(defaultLibraryFilters);
   const [collapsedWeeks, setCollapsedWeeks] = useState<Record<number, boolean>>({});
+  const [collapsedDays, setCollapsedDays] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     if (!builderScheduleId) {
@@ -683,36 +704,81 @@ export function SchedulesView({
 
   const selectedEntry = builderScheduleEntries.find((entry) => entry.entryId === selectedEntryId) ?? null;
   const activeSchedule = schedules.find((schedule) => schedule.id === activeScheduleId) ?? null;
-  const filteredLibraryItems = items.filter((item) => {
-    const haystack = `${item.lessonTitle} ${item.course} ${item.module} ${item.skillArea} ${item.tags.join(" ")}`.toLowerCase();
-    return (
-      (!libraryFilters.search || haystack.includes(libraryFilters.search.toLowerCase())) &&
-      (!libraryFilters.type || item.type === libraryFilters.type) &&
-      (!libraryFilters.site || item.site === libraryFilters.site) &&
-      (!libraryFilters.course || item.course === libraryFilters.course) &&
-      (!libraryFilters.module || item.module === libraryFilters.module) &&
-      (!libraryFilters.skillArea || item.skillArea === libraryFilters.skillArea) &&
-      (!libraryFilters.difficulty || item.difficulty === libraryFilters.difficulty) &&
-      (!libraryFilters.favouritesOnly || item.isFavourite)
-    );
-  });
+  const scheduleCounts = useMemo(
+    () =>
+      scheduleEntries.reduce<Record<string, number>>((counts, entry) => {
+        counts[entry.scheduleId] = (counts[entry.scheduleId] ?? 0) + 1;
+        return counts;
+      }, {}),
+    [scheduleEntries],
+  );
+  const filteredLibraryItems = useMemo(
+    () =>
+      items.filter((item) => {
+        const haystack = `${item.lessonTitle} ${item.course} ${item.module} ${item.skillArea} ${item.tags.join(" ")}`.toLowerCase();
+        return (
+          (!libraryFilters.search || haystack.includes(libraryFilters.search.toLowerCase())) &&
+          (!libraryFilters.type || item.type === libraryFilters.type) &&
+          (!libraryFilters.site || item.site === libraryFilters.site) &&
+          (!libraryFilters.course || item.course === libraryFilters.course) &&
+          (!libraryFilters.module || item.module === libraryFilters.module) &&
+          (!libraryFilters.skillArea || item.skillArea === libraryFilters.skillArea) &&
+          (!libraryFilters.difficulty || item.difficulty === libraryFilters.difficulty) &&
+          (!libraryFilters.favouritesOnly || item.isFavourite)
+        );
+      }),
+    [items, libraryFilters],
+  );
+  const availableSites = useMemo(() => Array.from(new Set(items.map((item) => item.site))).sort(), [items]);
+  const availableCourses = useMemo(() => Array.from(new Set(items.map((item) => item.course))).sort(), [items]);
+  const availableModules = useMemo(() => Array.from(new Set(items.map((item) => item.module))).sort(), [items]);
+  const availableSkillAreas = useMemo(() => Array.from(new Set(items.map((item) => item.skillArea))).sort(), [items]);
+  const availableDifficulties = useMemo(() => Array.from(new Set(items.map((item) => item.difficulty))).sort(), [items]);
+  const recentlyPractisedItems = useMemo(
+    () =>
+      items
+        .filter((item) => getProgress(progressById, item.id).lastPractised)
+        .sort((left, right) => {
+          const leftDate = getProgress(progressById, left.id).lastPractised ?? "";
+          const rightDate = getProgress(progressById, right.id).lastPractised ?? "";
+          return rightDate.localeCompare(leftDate);
+        })
+        .slice(0, 6),
+    [items, progressById],
+  );
+  const favouriteItems = useMemo(() => items.filter((item) => item.isFavourite).slice(0, 6), [items]);
+  const weeksToRender = builderSchedule ? Array.from({ length: builderSchedule.weekCount }, (_, index) => index + 1) : [];
+  const availableWeeks = weeksToRender.length > 0 ? weeksToRender : [1];
+  const entriesByWeekAndDay = useMemo(() => {
+    const map = new Map<number, Map<number, PlannedItem[]>>();
 
-  const groupedWeeks = Array.from(
-    builderScheduleEntries.reduce((map, entry) => {
-      const week = entry.week ?? 0;
-      const day = entry.day ?? 0;
+    for (const entry of builderScheduleEntries) {
+      const week = entry.week ?? 1;
+      const day = entry.day ?? 1;
       const weekMap = map.get(week) ?? new Map<number, PlannedItem[]>();
       const dayEntries = weekMap.get(day) ?? [];
       dayEntries.push(entry);
-      weekMap.set(day, dayEntries.sort((left, right) => left.sortOrder - right.sortOrder));
+      weekMap.set(
+        day,
+        dayEntries.sort((left, right) => left.sortOrder - right.sortOrder || left.item.lessonTitle.localeCompare(right.item.lessonTitle)),
+      );
       map.set(week, weekMap);
-      return map;
-    }, new Map<number, Map<number, PlannedItem[]>>()),
-  ).sort((left, right) => left[0] - right[0]);
-  const weeksToRender = groupedWeeks.length > 0 ? groupedWeeks : Array.from({ length: 12 }, (_, index) => [index + 1, new Map<number, PlannedItem[]>()] as const);
-  const availableWeeks = groupedWeeks.length > 0 ? groupedWeeks.map(([week]) => week) : Array.from({ length: 12 }, (_, index) => index + 1);
+    }
+
+    return map;
+  }, [builderScheduleEntries]);
+  const hasLibraryFilters =
+    libraryFilters.search.trim().length > 0 ||
+    libraryFilters.type.length > 0 ||
+    libraryFilters.site.length > 0 ||
+    libraryFilters.course.length > 0 ||
+    libraryFilters.module.length > 0 ||
+    libraryFilters.skillArea.length > 0 ||
+    libraryFilters.difficulty.length > 0 ||
+    libraryFilters.favouritesOnly;
+  const shouldShowSearchResults = hasLoadedSearchResults || hasLibraryFilters;
   const selectedSlotEntries = drawerTarget
-    ? groupedWeeks.find(([week]) => week === drawerTarget.week)?.[1].get(drawerTarget.day)?.slice().sort((left, right) => left.sortOrder - right.sortOrder) ?? []
+    ? entriesByWeekAndDay.get(drawerTarget.week)?.get(drawerTarget.day)?.slice().sort((left, right) => left.sortOrder - right.sortOrder) ?? []
     : [];
   const nextSortOrder = selectedSlotEntries.length > 0 ? Math.max(...selectedSlotEntries.map((entry) => entry.sortOrder)) + 1 : 1;
   const selectedEntryDayItems = selectedEntry
@@ -720,15 +786,89 @@ export function SchedulesView({
         .filter((entry) => entry.week === selectedEntry.week && entry.day === selectedEntry.day)
         .sort((left, right) => left.sortOrder - right.sortOrder)
     : [];
+  const selectedEntryWeek = selectedEntry?.week ?? 1;
+  const builderItemCount = builderScheduleEntries.length;
+  const formatUpdatedAt = (value: string) => {
+    const date = new Date(value);
+    const today = new Date();
+    const isToday = date.toDateString() === today.toDateString();
+    return isToday ? "Updated today" : `Updated ${date.toLocaleDateString()}`;
+  };
+  const openAddDrawer = (target: { week: number; day: number; allowDayChange: boolean }) => {
+    setDrawerTarget(target);
+    setShowAddDrawer(true);
+    setHasLoadedSearchResults(false);
+    setShowAdvancedFilters(false);
+  };
+  const closeAddDrawer = () => {
+    setShowAddDrawer(false);
+    setDrawerTarget(null);
+    setHasLoadedSearchResults(false);
+    setShowAdvancedFilters(false);
+  };
+  const toggleWeekCollapse = (week: number) => {
+    setCollapsedWeeks((current) => ({ ...current, [week]: !current[week] }));
+  };
+  const toggleDayCollapse = (week: number, day: number) => {
+    const key = `${week}-${day}`;
+    setCollapsedDays((current) => ({ ...current, [key]: !current[key] }));
+  };
+  const collapseAll = () => {
+    setCollapsedWeeks(Object.fromEntries(weeksToRender.map((week) => [week, true])));
+    setCollapsedDays(
+      Object.fromEntries(weeksToRender.flatMap((week) => DAY_LABELS.map((_, dayIndex) => [`${week}-${dayIndex + 1}`, true]))),
+    );
+  };
+  const expandAll = () => {
+    setCollapsedWeeks(Object.fromEntries(weeksToRender.map((week) => [week, false])));
+    setCollapsedDays(
+      Object.fromEntries(weeksToRender.flatMap((week) => DAY_LABELS.map((_, dayIndex) => [`${week}-${dayIndex + 1}`, false]))),
+    );
+  };
+  const handleAddWeek = () => {
+    if (!builderScheduleId || !builderSchedule) {
+      return;
+    }
+
+    const nextWeek = onAddScheduleWeek(builderScheduleId);
+    setCollapsedWeeks(
+      Object.fromEntries(Array.from({ length: nextWeek }, (_, index) => [index + 1, index + 1 !== nextWeek])),
+    );
+    setStatusMessage(`Week ${nextWeek} added to ${builderSchedule.name}.`);
+  };
+  const addItemToTarget = (item: ContentItem) => {
+    if (!builderScheduleId || !drawerTarget) {
+      return;
+    }
+
+    const duplicateInDay = selectedSlotEntries.some((entry) => entry.item.id === item.id);
+    if (duplicateInDay) {
+      const shouldAdd = window.confirm(`This item is already on Week ${drawerTarget.week} / Day ${drawerTarget.day}. Add anyway?`);
+      if (!shouldAdd) {
+        return;
+      }
+    }
+
+    onUpsertScheduleEntry(builderScheduleId, item.id, {
+      week: drawerTarget.week,
+      day: drawerTarget.day,
+      sortOrder: nextSortOrder,
+      practiceFocus: "",
+      targetMinutes: item.estimatedMinutes,
+    });
+    setStatusMessage(`Added ${item.lessonTitle} to Week ${drawerTarget.week} / Day ${drawerTarget.day}.`);
+    closeAddDrawer();
+  };
 
   return (
     <div className="schedule-page">
-      <SectionCard title="Schedules" subtitle="Manage your saved schedules here, then build only the active one below.">
+      <SectionCard title="Schedules" subtitle="Today and Weekly Plan follow the active schedule. Schedule Builder opens the editing schedule.">
         <div className="schedule-management-bar">
           <div>
-            <strong>{activeSchedule ? `Active: ${activeSchedule.name}` : "No active schedule selected"}</strong>
-            <p>{activeSchedule?.description || "Choose or create a schedule to start arranging practice items."}</p>
+            <strong>{activeSchedule ? `Active schedule: ${activeSchedule.name}` : "No active schedule selected"}</strong>
+            <p>{builderSchedule ? `Editing schedule: ${builderSchedule.name}` : "Choose or create a schedule to start arranging practice items."}</p>
           </div>
+          {statusMessage ? <div className="schedule-feedback">{statusMessage}</div> : null}
         </div>
         <div className="schedule-grid">
           {schedules.map((schedule) => (
@@ -738,12 +878,12 @@ export function SchedulesView({
                   <h3>{schedule.name}</h3>
                   <p>{schedule.description || "No description yet."}</p>
                   <p className="schedule-count">
-                    {scheduleEntries.filter((entry) => entry.scheduleId === schedule.id).length} scheduled items
+                    {schedule.weekCount} week{schedule.weekCount === 1 ? "" : "s"} · {scheduleCounts[schedule.id] ?? 0} items
                   </p>
                 </div>
                 <div className="schedule-card-badges">
                   {schedule.active ? <span className="pill favourite compact">Active</span> : null}
-                  {builderScheduleId === schedule.id ? <span className="pill subtle compact">Building</span> : null}
+                  {builderScheduleId === schedule.id ? <span className="pill subtle compact">Editing</span> : null}
                 </div>
               </div>
               <div className="schedule-inline-edit">
@@ -757,11 +897,25 @@ export function SchedulesView({
                 </label>
               </div>
               <div className="schedule-card-actions">
-                <button type="button" className="ghost-button compact" onClick={() => setBuilderScheduleId(schedule.id)}>
+                <button
+                  type="button"
+                  className="ghost-button compact"
+                  onClick={() => {
+                    setBuilderScheduleId(schedule.id);
+                    setStatusMessage(`Now editing: ${schedule.name}`);
+                  }}
+                >
                   Build this
                 </button>
                 {!schedule.active ? (
-                  <button type="button" className="ghost-button compact" onClick={() => onSetActiveSchedule(schedule.id)}>
+                  <button
+                    type="button"
+                    className="ghost-button compact"
+                    onClick={() => {
+                      onSetActiveSchedule(schedule.id);
+                      setStatusMessage(`Today and Weekly Plan now use: ${schedule.name}`);
+                    }}
+                  >
                     Set active
                   </button>
                 ) : null}
@@ -769,339 +923,450 @@ export function SchedulesView({
             </div>
           ))}
         </div>
-        <div className="create-schedule-form">
-          <label className="field">
-            <span>New schedule name</span>
-            <input value={name} onChange={(event) => setName(event.target.value)} placeholder="Technique refresh block" />
-          </label>
-          <label className="field">
-            <span>Description</span>
-            <input value={description} onChange={(event) => setDescription(event.target.value)} placeholder="What this schedule is for" />
-          </label>
-          <button
-            type="button"
-            className="secondary-button"
-            onClick={() => {
-              if (!name.trim()) {
-                return;
-              }
-              onCreateSchedule(name.trim(), description.trim());
-              setName("");
-              setDescription("");
-            }}
-          >
-            Create schedule
+        <div className="create-schedule-panel">
+          <button type="button" className="secondary-button" onClick={() => setShowCreateScheduleForm((current) => !current)}>
+            {showCreateScheduleForm ? "Hide new schedule" : "New Schedule"}
           </button>
+          {showCreateScheduleForm ? (
+            <div className="create-schedule-form">
+              <label className="field">
+                <span>New schedule name</span>
+                <input value={name} onChange={(event) => setName(event.target.value)} placeholder="Technique refresh block" />
+              </label>
+              <label className="field">
+                <span>Description</span>
+                <input value={description} onChange={(event) => setDescription(event.target.value)} placeholder="What this schedule is for" />
+              </label>
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={() => {
+                  if (!name.trim()) {
+                    return;
+                  }
+                  const createdScheduleId = onCreateSchedule(name.trim(), description.trim());
+                  setBuilderScheduleId(createdScheduleId);
+                  setStatusMessage(`Now editing: ${name.trim()}`);
+                  setCollapsedWeeks({});
+                  setCollapsedDays({});
+                  setShowCreateScheduleForm(false);
+                  setName("");
+                  setDescription("");
+                }}
+              >
+                Create schedule
+              </button>
+            </div>
+          ) : null}
         </div>
       </SectionCard>
 
       <SectionCard
         title="Schedule builder"
-        subtitle={builderSchedule ? `Building ${builderSchedule.name}. The active schedule can remain separate.` : "Choose a schedule to build."}
+        subtitle={builderSchedule ? `Editing ${builderSchedule.name}. The active schedule can stay separate.` : "Choose a schedule to build."}
       >
         {builderScheduleId ? (
           <div className="schedule-builder-stack">
             <div className="schedule-builder-toolbar">
-              <div>
-                <strong>{builderScheduleEntries.length > 0 ? `${builderScheduleEntries.length} items in the schedule being built` : "This schedule has no items yet"}</strong>
+              <div className="schedule-builder-summary">
+                <strong>Editing: {builderSchedule?.name ?? "Selected schedule"}</strong>
                 <p>
-                  {builderScheduleEntries.length > 0
-                    ? `${builderSchedule?.name ?? "Selected schedule"} is being edited here. Today and Weekly Plan still use ${activeSchedule?.name ?? "the active schedule"}.`
-                    : "Use Add item on a day slot to start building this schedule."}
+                  {builderSchedule
+                    ? `${builderSchedule.weekCount} week${builderSchedule.weekCount === 1 ? "" : "s"} · ${builderItemCount} item${builderItemCount === 1 ? "" : "s"} · ${formatUpdatedAt(builderSchedule.updatedAt)}`
+                    : "Choose a schedule to edit."}
                 </p>
+              </div>
+              <div className="schedule-builder-toolbar-actions">
+                <button type="button" className="ghost-button compact" onClick={handleAddWeek}>
+                  Add week
+                </button>
+                <button type="button" className="ghost-button compact" onClick={collapseAll}>
+                  Collapse all
+                </button>
+                <button type="button" className="ghost-button compact" onClick={expandAll}>
+                  Expand all
+                </button>
               </div>
             </div>
 
             <div className="week-groups">
-              {weeksToRender.map(([week, dayMap]) => (
-                  <details
-                    key={week}
-                    className="week-group"
-                    open={groupedWeeks.length === 0 ? week === 1 : !collapsedWeeks[week]}
-                    onToggle={(event) => {
-                      const isOpen = (event.currentTarget as HTMLDetailsElement).open;
-                      setCollapsedWeeks((current) => ({
-                        ...current,
-                        [week]: !isOpen,
-                      }));
-                    }}
-                  >
-                    <summary>
-                      <span>Week {week}</span>
-                      <span>{Array.from(dayMap.values()).flat().length} items</span>
-                    </summary>
-                    <div className="week-group-body">
-                      <div className="day-groups-grid">
-                        {Array.from({ length: 7 }, (_, index) => index + 1).map((day) => {
-                          const entries = dayMap.get(day) ?? [];
-                          return (
-                            <div key={`${week}-${day}`} className={drawerTarget?.week === week && drawerTarget?.day === day ? "day-group active" : "day-group"}>
-                              <div className="day-group-header">
-                                <div>
-                                  <strong>{DAY_LABELS[day - 1]} · Day {day}</strong>
-                                  <span>{entries.length > 0 ? `${entries.length} items` : "Empty day"}</span>
-                                </div>
-                                <div className="day-group-actions">
-                                  <button
-                                    type="button"
-                                    className="ghost-button"
-                                    onClick={() => {
-                                      setDrawerTarget({ week, day });
-                                      setShowAddDrawer(true);
-                                    }}
-                                  >
-                                    Add item
-                                  </button>
-                                  <button type="button" className="ghost-button" onClick={() => onClearScheduleDay(builderScheduleId, week, day)}>
-                                    Clear
-                                  </button>
-                                </div>
-                              </div>
-                              {entries.length > 0 ? (
-                                <div className="day-group-list">
-                                  {entries.map((entry) => (
-                                    <article key={entry.entryId} className="scheduled-item-card">
-                                      <div className="scheduled-item-card-topline">
-                                        <div>
-                                          <strong>{entry.item.lessonTitle}</strong>
-                                          <p>
-                                            {entry.item.type === "lesson" ? "Lesson" : "Song"}
-                                            {" · "}
-                                            {entry.item.course || entry.item.site}
-                                          </p>
-                                        </div>
-                                        <StatusBadge status={getProgress(progressById, entry.item.id).status} />
-                                      </div>
-                                      <div className="scheduled-item-meta">
-                                        <span>#{entry.sortOrder}</span>
-                                        {entry.targetMinutes ? <span>{entry.targetMinutes} min</span> : null}
-                                        {entry.practiceFocus ? <span>{entry.practiceFocus}</span> : null}
-                                      </div>
-                                      <div className="scheduled-item-actions">
-                                        <button
-                                          type="button"
-                                          className="ghost-button"
-                                          onClick={() => {
-                                            setSelectedEntryId(entry.entryId);
-                                            setShowEditDrawer(true);
-                                          }}
-                                        >
-                                          Edit
-                                        </button>
-                                        <button
-                                          type="button"
-                                          className="ghost-button"
-                                          onClick={() =>
-                                            onUpsertScheduleEntry(builderScheduleId, entry.item.id, {
-                                              week,
-                                              day,
-                                              sortOrder: entries.length + 1,
-                                              practiceFocus: entry.practiceFocus,
-                                              targetMinutes: entry.targetMinutes,
-                                            })
-                                          }
-                                        >
-                                          Duplicate
-                                        </button>
-                                        <button type="button" className="ghost-button" onClick={() => onMoveScheduleEntry(entry.entryId, -1)}>
-                                          Up
-                                        </button>
-                                        <button type="button" className="ghost-button" onClick={() => onMoveScheduleEntry(entry.entryId, 1)}>
-                                          Down
-                                        </button>
-                                        <button type="button" className="danger-button subtle" onClick={() => onRemoveScheduleEntry(entry.entryId)}>
-                                          Remove
-                                        </button>
-                                      </div>
-                                    </article>
-                                  ))}
-                                </div>
-                              ) : (
-                                <div className="empty-slot">
-                                  <p>No items for this day yet.</p>
-                                  <button
-                                    type="button"
-                                    className="secondary-button"
-                                    onClick={() => {
-                                      setDrawerTarget({ week, day });
-                                      setShowAddDrawer(true);
-                                    }}
-                                  >
-                                    Add item
-                                  </button>
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
+              {weeksToRender.map((week) => {
+                const dayMap = entriesByWeekAndDay.get(week) ?? new Map<number, PlannedItem[]>();
+                const isWeekCollapsed = collapsedWeeks[week] ?? false;
+                const weekItemCount = Array.from(dayMap.values()).flat().length;
+
+                return (
+                  <section key={week} className="week-group">
+                    <div className="week-group-header">
+                      <div>
+                        <strong>Week {week}</strong>
+                        <span>{weekItemCount} item{weekItemCount === 1 ? "" : "s"}</span>
+                      </div>
+                      <div className="week-group-actions">
+                        <button type="button" className="ghost-button compact" onClick={() => openAddDrawer({ week, day: 1, allowDayChange: true })}>
+                          Add item to Week {week}
+                        </button>
+                        <button type="button" className="ghost-button compact" onClick={() => toggleWeekCollapse(week)}>
+                          {isWeekCollapsed ? "Expand" : "Collapse"}
+                        </button>
                       </div>
                     </div>
-                  </details>
-                ))}
+                    {!isWeekCollapsed ? (
+                      <div className="week-group-body">
+                        <div className="day-groups-grid">
+                          {Array.from({ length: 7 }, (_, index) => index + 1).map((day) => {
+                            const entries = dayMap.get(day) ?? [];
+                            const dayKey = `${week}-${day}`;
+                            const isDayCollapsed = collapsedDays[dayKey] ?? false;
+                            const isActiveTarget = drawerTarget?.week === week && drawerTarget?.day === day;
+
+                            return (
+                              <div key={dayKey} className={isActiveTarget ? "day-group active" : "day-group"}>
+                                <div className="day-group-header">
+                                  <div className="day-group-heading">
+                                    <strong>{DAY_LABELS[day - 1]} · Day {day}</strong>
+                                    <span>{entries.length > 0 ? `${entries.length} items` : "No items"}</span>
+                                  </div>
+                                  <div className="day-group-actions">
+                                    <button type="button" className="ghost-button compact" onClick={() => openAddDrawer({ week, day, allowDayChange: false })}>
+                                      Add item
+                                    </button>
+                                    <button type="button" className="ghost-button compact" onClick={() => onClearScheduleDay(builderScheduleId, week, day)}>
+                                      Clear day
+                                    </button>
+                                    <button type="button" className="ghost-button compact" onClick={() => toggleDayCollapse(week, day)}>
+                                      {isDayCollapsed ? "Expand" : "Collapse"}
+                                    </button>
+                                  </div>
+                                </div>
+                                {!isDayCollapsed ? (
+                                  entries.length > 0 ? (
+                                    <div className="day-group-list">
+                                      {entries.map((entry) => (
+                                        <article key={entry.entryId} className="scheduled-item-card">
+                                          <div className="scheduled-item-card-topline">
+                                            <div>
+                                              <strong>{entry.item.lessonTitle}</strong>
+                                              <p>
+                                                {entry.item.type === "lesson" ? "Lesson" : "Song"}
+                                                {" · "}
+                                                {entry.item.course || entry.item.site}
+                                              </p>
+                                            </div>
+                                            <StatusBadge status={getProgress(progressById, entry.item.id).status} />
+                                          </div>
+                                          <div className="scheduled-item-meta">
+                                            <span>#{entry.sortOrder}</span>
+                                            {entry.targetMinutes ? <span>{entry.targetMinutes} min</span> : null}
+                                            {entry.practiceFocus ? <span>{entry.practiceFocus}</span> : null}
+                                          </div>
+                                          <div className="scheduled-item-actions">
+                                            <button
+                                              type="button"
+                                              className="ghost-button"
+                                              onClick={() => {
+                                                setSelectedEntryId(entry.entryId);
+                                                setShowEditDrawer(true);
+                                              }}
+                                            >
+                                              Edit
+                                            </button>
+                                            <button
+                                              type="button"
+                                              className="ghost-button"
+                                              onClick={() =>
+                                                onUpsertScheduleEntry(builderScheduleId, entry.item.id, {
+                                                  week,
+                                                  day,
+                                                  sortOrder: entries.length + 1,
+                                                  practiceFocus: entry.practiceFocus,
+                                                  targetMinutes: entry.targetMinutes,
+                                                })
+                                              }
+                                            >
+                                              Duplicate
+                                            </button>
+                                            <button type="button" className="ghost-button" onClick={() => onMoveScheduleEntry(entry.entryId, -1)}>
+                                              Up
+                                            </button>
+                                            <button type="button" className="ghost-button" onClick={() => onMoveScheduleEntry(entry.entryId, 1)}>
+                                              Down
+                                            </button>
+                                            <button type="button" className="danger-button subtle" onClick={() => onRemoveScheduleEntry(entry.entryId)}>
+                                              Remove
+                                            </button>
+                                          </div>
+                                        </article>
+                                      ))}
+                                    </div>
+                                  ) : (
+                                    <div className="empty-slot compact">
+                                      <strong>Day {day}</strong>
+                                      <p>No items</p>
+                                      <button type="button" className="secondary-button" onClick={() => openAddDrawer({ week, day, allowDayChange: false })}>
+                                        Add item
+                                      </button>
+                                    </div>
+                                  )
+                                ) : null}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ) : null}
+                  </section>
+                );
+              })}
             </div>
 
-            {showAddDrawer && drawerTarget ? (
-              <div className="overlay-shell">
-                <div className="overlay-backdrop" onClick={() => setShowAddDrawer(false)} />
-                <div className="overlay-panel">
-                  <div className="overlay-header">
-                    <div>
-                      <h3>Add item</h3>
-                      <p>
-                        Adding to {builderSchedule?.name ?? "selected schedule"} · Week {drawerTarget.week} / Day {drawerTarget.day}
-                      </p>
-                    </div>
-                    <button type="button" className="ghost-button" onClick={() => setShowAddDrawer(false)}>
-                      Close
-                    </button>
-                  </div>
-                  <div className="filters-grid planner-filters">
-                    <label className="field field-full">
-                      <span>Search</span>
-                      <input
-                        value={libraryFilters.search}
-                        onChange={(event) => setLibraryFilters((current) => ({ ...current, search: event.target.value }))}
-                        placeholder="Search title, course, module, skill area..."
-                      />
-                    </label>
-                    <label className="field">
-                      <span>Type</span>
-                      <select value={libraryFilters.type} onChange={(event) => setLibraryFilters((current) => ({ ...current, type: event.target.value }))}>
-                        <option value="">All</option>
-                        <option value="lesson">Lesson</option>
-                        <option value="song">Song</option>
-                      </select>
-                    </label>
-                    <label className="field">
-                      <span>Site</span>
-                      <select value={libraryFilters.site} onChange={(event) => setLibraryFilters((current) => ({ ...current, site: event.target.value }))}>
-                        <option value="">All</option>
-                        {Array.from(new Set(items.map((item) => item.site))).sort().map((site) => (
-                          <option key={site} value={site}>
-                            {site}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="field">
-                      <span>Course</span>
-                      <select value={libraryFilters.course} onChange={(event) => setLibraryFilters((current) => ({ ...current, course: event.target.value }))}>
-                        <option value="">All</option>
-                        {Array.from(new Set(items.map((item) => item.course))).sort().map((course) => (
-                          <option key={course} value={course}>
-                            {course}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="field">
-                      <span>Module</span>
-                      <select value={libraryFilters.module} onChange={(event) => setLibraryFilters((current) => ({ ...current, module: event.target.value }))}>
-                        <option value="">All</option>
-                        {Array.from(new Set(items.map((item) => item.module))).sort().map((module) => (
-                          <option key={module} value={module}>
-                            {module}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="field">
-                      <span>Skill area</span>
-                      <select
-                        value={libraryFilters.skillArea}
-                        onChange={(event) => setLibraryFilters((current) => ({ ...current, skillArea: event.target.value }))}
-                      >
-                        <option value="">All</option>
-                        {Array.from(new Set(items.map((item) => item.skillArea))).sort().map((skillArea) => (
-                          <option key={skillArea} value={skillArea}>
-                            {skillArea}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="field">
-                      <span>Difficulty</span>
-                      <select
-                        value={libraryFilters.difficulty}
-                        onChange={(event) => setLibraryFilters((current) => ({ ...current, difficulty: event.target.value }))}
-                      >
-                        <option value="">All</option>
-                        {Array.from(new Set(items.map((item) => item.difficulty))).sort().map((difficulty) => (
-                          <option key={difficulty} value={difficulty}>
-                            {difficulty}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="toggle-field planner-toggle">
-                      <input
-                        type="checkbox"
-                        checked={libraryFilters.favouritesOnly}
-                        onChange={(event) => setLibraryFilters((current) => ({ ...current, favouritesOnly: event.target.checked }))}
-                      />
-                      <span>Favourites only</span>
-                    </label>
-                  </div>
-                  <div className="library-results-list overlay-results">
-                    {filteredLibraryItems.length > 0 ? (
-                      filteredLibraryItems.map((item) => (
-                        <div key={item.id} className="library-result-card">
-                          <div>
-                            <strong>{item.lessonTitle}</strong>
-                            <p>
-                              {item.type === "lesson" ? "Lesson" : "Song"} · {item.site}
-                            </p>
-                            <p>
-                              {item.course} · {item.module}
-                            </p>
+            {showAddDrawer && drawerTarget
+              ? renderOverlay(
+                  <div className="overlay-shell">
+                    <div className="overlay-backdrop darker" onClick={closeAddDrawer} />
+                    <div className="overlay-panel add-item-panel">
+                      <div className="overlay-header">
+                        <div>
+                          <h3>Add item</h3>
+                          <p>Adding to {builderSchedule?.name ?? "selected schedule"}</p>
+                          <p>Target: Week {drawerTarget.week} / Day {drawerTarget.day}</p>
+                        </div>
+                        <button type="button" className="ghost-button" onClick={closeAddDrawer}>
+                          Close
+                        </button>
+                      </div>
+                      <div className="overlay-sticky-filters">
+                        <div className="filters-grid planner-filters">
+                          <label className="field field-full">
+                            <span>Search</span>
+                            <input
+                              value={libraryFilters.search}
+                              onChange={(event) => setLibraryFilters((current) => ({ ...current, search: event.target.value }))}
+                              placeholder="Search title, course, module, skill area..."
+                            />
+                          </label>
+                          {drawerTarget.allowDayChange ? (
+                            <label className="field">
+                              <span>Day</span>
+                              <select
+                                value={drawerTarget.day}
+                                onChange={(event) =>
+                                  setDrawerTarget((current) => (current ? { ...current, day: Number(event.target.value) } : current))
+                                }
+                              >
+                                {DAY_LABELS.map((label, index) => (
+                                  <option key={label} value={index + 1}>
+                                    {label}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                          ) : null}
+                          <div className="field field-full advanced-filter-toggle-row">
+                            <button type="button" className="ghost-button compact" onClick={() => setShowAdvancedFilters((current) => !current)}>
+                              {showAdvancedFilters ? "Hide filters" : "More filters"}
+                            </button>
                           </div>
+                          {showAdvancedFilters ? (
+                            <>
+                              <label className="field">
+                                <span>Type</span>
+                                <select value={libraryFilters.type} onChange={(event) => setLibraryFilters((current) => ({ ...current, type: event.target.value }))}>
+                                  <option value="">All</option>
+                                  <option value="lesson">Lesson</option>
+                                  <option value="song">Song</option>
+                                </select>
+                              </label>
+                              <label className="field">
+                                <span>Site</span>
+                                <select value={libraryFilters.site} onChange={(event) => setLibraryFilters((current) => ({ ...current, site: event.target.value }))}>
+                                  <option value="">All</option>
+                                  {availableSites.map((site) => (
+                                    <option key={site} value={site}>
+                                      {site}
+                                    </option>
+                                  ))}
+                                </select>
+                              </label>
+                              <label className="field">
+                                <span>Course</span>
+                                <select value={libraryFilters.course} onChange={(event) => setLibraryFilters((current) => ({ ...current, course: event.target.value }))}>
+                                  <option value="">All</option>
+                                  {availableCourses.map((course) => (
+                                    <option key={course} value={course}>
+                                      {course}
+                                    </option>
+                                  ))}
+                                </select>
+                              </label>
+                              <label className="field">
+                                <span>Module</span>
+                                <select value={libraryFilters.module} onChange={(event) => setLibraryFilters((current) => ({ ...current, module: event.target.value }))}>
+                                  <option value="">All</option>
+                                  {availableModules.map((module) => (
+                                    <option key={module} value={module}>
+                                      {module}
+                                    </option>
+                                  ))}
+                                </select>
+                              </label>
+                              <label className="field">
+                                <span>Skill area</span>
+                                <select
+                                  value={libraryFilters.skillArea}
+                                  onChange={(event) => setLibraryFilters((current) => ({ ...current, skillArea: event.target.value }))}
+                                >
+                                  <option value="">All</option>
+                                  {availableSkillAreas.map((skillArea) => (
+                                    <option key={skillArea} value={skillArea}>
+                                      {skillArea}
+                                    </option>
+                                  ))}
+                                </select>
+                              </label>
+                              <label className="field">
+                                <span>Difficulty</span>
+                                <select
+                                  value={libraryFilters.difficulty}
+                                  onChange={(event) => setLibraryFilters((current) => ({ ...current, difficulty: event.target.value }))}
+                                >
+                                  <option value="">All</option>
+                                  {availableDifficulties.map((difficulty) => (
+                                    <option key={difficulty} value={difficulty}>
+                                      {difficulty}
+                                    </option>
+                                  ))}
+                                </select>
+                              </label>
+                              <label className="toggle-field planner-toggle">
+                                <input
+                                  type="checkbox"
+                                  checked={libraryFilters.favouritesOnly}
+                                  onChange={(event) => setLibraryFilters((current) => ({ ...current, favouritesOnly: event.target.checked }))}
+                                />
+                                <span>Favourites only</span>
+                              </label>
+                            </>
+                          ) : null}
+                        </div>
+                        <div className="overlay-search-actions">
+                          <button type="button" className="secondary-button" onClick={() => setHasLoadedSearchResults(true)}>
+                            Search library
+                          </button>
                           <button
                             type="button"
-                            className="secondary-button"
+                            className="ghost-button"
                             onClick={() => {
-                              onUpsertScheduleEntry(builderScheduleId, item.id, {
-                                week: drawerTarget.week,
-                                day: drawerTarget.day,
-                                sortOrder: nextSortOrder,
-                                practiceFocus: "",
-                                targetMinutes: item.estimatedMinutes,
-                              });
-                              setShowAddDrawer(false);
+                              setLibraryFilters(defaultLibraryFilters);
+                              setHasLoadedSearchResults(false);
                             }}
                           >
-                            Add to W{drawerTarget.week} / D{drawerTarget.day}
+                            Reset
                           </button>
                         </div>
-                      ))
-                    ) : (
-                      <div className="empty-state">
-                        <h3>No library results found</h3>
-                        <p>Try clearing one or more filters or searching with a broader term.</p>
                       </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ) : null}
-
-            {showEditDrawer && selectedEntry ? (
-              <div className="overlay-shell">
-                <div className="overlay-backdrop" onClick={() => setShowEditDrawer(false)} />
-                <div className="overlay-panel narrow">
-                  <div className="overlay-header">
-                    <div>
-                      <h3>Edit scheduled item</h3>
-                      <p>{selectedEntry.item.lessonTitle}</p>
+                      <div className="library-results-list overlay-results">
+                        {!shouldShowSearchResults ? (
+                          <div className="quick-picks-stack">
+                            <div className="empty-state compact">
+                              <h3>Search to find lessons</h3>
+                              <p>Choose a quick pick or run a search to load results.</p>
+                            </div>
+                            <div className="quick-pick-section">
+                              <h3>Favourites</h3>
+                              {favouriteItems.length > 0 ? (
+                                favouriteItems.map((item) => (
+                                  <div key={item.id} className="library-result-card">
+                                    <div>
+                                      <strong>{item.lessonTitle}</strong>
+                                      <p>
+                                        {item.type === "lesson" ? "Lesson" : "Song"} · {item.site}
+                                      </p>
+                                      <p>
+                                        {item.course} · {item.module}
+                                      </p>
+                                    </div>
+                                    <button type="button" className="secondary-button" onClick={() => addItemToTarget(item)}>
+                                      Add to Week {drawerTarget.week} / Day {drawerTarget.day}
+                                    </button>
+                                  </div>
+                                ))
+                              ) : (
+                                <p className="overlay-helper-copy">No favourites yet.</p>
+                              )}
+                            </div>
+                            <div className="quick-pick-section">
+                              <h3>Recently practised</h3>
+                              {recentlyPractisedItems.length > 0 ? (
+                                recentlyPractisedItems.map((item) => (
+                                  <div key={item.id} className="library-result-card">
+                                    <div>
+                                      <strong>{item.lessonTitle}</strong>
+                                      <p>
+                                        {item.type === "lesson" ? "Lesson" : "Song"} · {item.site}
+                                      </p>
+                                      <p>
+                                        {item.course} · {item.module}
+                                      </p>
+                                    </div>
+                                    <button type="button" className="secondary-button" onClick={() => addItemToTarget(item)}>
+                                      Add to Week {drawerTarget.week} / Day {drawerTarget.day}
+                                    </button>
+                                  </div>
+                                ))
+                              ) : (
+                                <p className="overlay-helper-copy">Nothing practised recently yet.</p>
+                              )}
+                            </div>
+                          </div>
+                        ) : filteredLibraryItems.length > 0 ? (
+                          filteredLibraryItems.map((item) => (
+                            <div key={item.id} className="library-result-card">
+                              <div>
+                                <strong>{item.lessonTitle}</strong>
+                                <p>
+                                  {item.type === "lesson" ? "Lesson" : "Song"} · {item.site}
+                                </p>
+                                <p>
+                                  {item.course} · {item.module}
+                                </p>
+                              </div>
+                              <button type="button" className="secondary-button" onClick={() => addItemToTarget(item)}>
+                                Add to Week {drawerTarget.week} / Day {drawerTarget.day}
+                              </button>
+                            </div>
+                          ))
+                        ) : (
+                          <div className="empty-state">
+                            <h3>No library results found</h3>
+                            <p>Try clearing one or more filters or searching with a broader term.</p>
+                          </div>
+                        )}
+                      </div>
                     </div>
-                    <button type="button" className="ghost-button" onClick={() => setShowEditDrawer(false)}>
-                      Close
-                    </button>
-                  </div>
-                  <div className="detail-drawer-grid">
+                  </div>,
+                )
+              : null}
+
+            {showEditDrawer && selectedEntry
+              ? renderOverlay(
+                  <div className="overlay-shell">
+                    <div className="overlay-backdrop" onClick={() => setShowEditDrawer(false)} />
+                    <div className="overlay-panel narrow">
+                      <div className="overlay-header">
+                        <div>
+                          <h3>Edit scheduled item</h3>
+                          <p>{selectedEntry.item.lessonTitle}</p>
+                        </div>
+                        <button type="button" className="ghost-button" onClick={() => setShowEditDrawer(false)}>
+                          Close
+                        </button>
+                      </div>
+                      <div className="detail-drawer-grid">
                     <label className="field">
                       <span>Week</span>
                       <select
-                        value={selectedEntry.week ?? 1}
+                        value={selectedEntryWeek}
                         onChange={(event) => onUpdateScheduleEntry(selectedEntry.entryId, { week: Number(event.target.value) })}
                       >
                         {availableWeeks.map((week) => (
@@ -1162,43 +1427,44 @@ export function SchedulesView({
                         rows={2}
                       />
                     </label>
-                  </div>
-                  <div className="detail-drawer-actions">
-                    <button type="button" className="ghost-button" onClick={() => onMoveScheduleEntry(selectedEntry.entryId, -1)}>
-                      Move up
-                    </button>
-                    <button type="button" className="ghost-button" onClick={() => onMoveScheduleEntry(selectedEntry.entryId, 1)}>
-                      Move down
-                    </button>
-                    <button
-                      type="button"
-                      className="ghost-button"
-                      onClick={() =>
-                        onUpsertScheduleEntry(builderScheduleId, selectedEntry.item.id, {
-                          week: selectedEntry.week,
-                          day: selectedEntry.day,
-                          sortOrder: selectedEntryDayItems.length + 1,
-                          practiceFocus: selectedEntry.practiceFocus,
-                          targetMinutes: selectedEntry.targetMinutes,
-                        })
-                      }
-                    >
-                      Duplicate
-                    </button>
-                    <button
-                      type="button"
-                      className="ghost-button"
-                      onClick={() => onRenumberScheduleDay(builderScheduleId, selectedEntry.week ?? 1, selectedEntry.day ?? 1)}
-                    >
-                      Renumber day
-                    </button>
-                    <button type="button" className="danger-button subtle" onClick={() => onRemoveScheduleEntry(selectedEntry.entryId)}>
-                      Remove
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ) : null}
+                      </div>
+                      <div className="detail-drawer-actions">
+                        <button type="button" className="ghost-button" onClick={() => onMoveScheduleEntry(selectedEntry.entryId, -1)}>
+                          Move up
+                        </button>
+                        <button type="button" className="ghost-button" onClick={() => onMoveScheduleEntry(selectedEntry.entryId, 1)}>
+                          Move down
+                        </button>
+                        <button
+                          type="button"
+                          className="ghost-button"
+                          onClick={() =>
+                            onUpsertScheduleEntry(builderScheduleId, selectedEntry.item.id, {
+                              week: selectedEntry.week,
+                              day: selectedEntry.day,
+                              sortOrder: selectedEntryDayItems.length + 1,
+                              practiceFocus: selectedEntry.practiceFocus,
+                              targetMinutes: selectedEntry.targetMinutes,
+                            })
+                          }
+                        >
+                          Duplicate
+                        </button>
+                        <button
+                          type="button"
+                          className="ghost-button"
+                          onClick={() => onRenumberScheduleDay(builderScheduleId, selectedEntry.week ?? 1, selectedEntry.day ?? 1)}
+                        >
+                          Renumber day
+                        </button>
+                        <button type="button" className="danger-button subtle" onClick={() => onRemoveScheduleEntry(selectedEntry.entryId)}>
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+                  </div>,
+                )
+              : null}
           </div>
         ) : (
           <div className="empty-state">

@@ -298,14 +298,17 @@ function App() {
   };
 
   const createSchedule = (name: string, description: string) => {
+    const timestamp = new Date().toISOString();
+    const nextScheduleId = `schedule:${timestamp}`;
+
     setAppState((current) => {
       const safeCurrent = current ?? fallbackState;
-      const timestamp = new Date().toISOString();
       const nextSchedule = {
-        id: `schedule:${timestamp}`,
+        id: nextScheduleId,
         name,
         description,
         active: false,
+        weekCount: 1,
         createdAt: timestamp,
         updatedAt: timestamp,
       };
@@ -314,6 +317,8 @@ function App() {
         schedules: [...safeCurrent.schedules, nextSchedule],
       };
     });
+
+    return nextScheduleId;
   };
 
   const updateSchedule = (scheduleId: string, patch: { name: string; description: string }) => {
@@ -342,6 +347,33 @@ function App() {
     });
   };
 
+  const addScheduleWeek = (scheduleId: string) => {
+    let nextWeek = 1;
+
+    setAppState((current) => {
+      const safeCurrent = current ?? fallbackState;
+
+      return {
+        ...safeCurrent,
+        schedules: safeCurrent.schedules.map((schedule) => {
+          if (schedule.id !== scheduleId) {
+            return schedule;
+          }
+
+          nextWeek = Math.max(1, schedule.weekCount) + 1;
+
+          return {
+            ...schedule,
+            weekCount: nextWeek,
+            updatedAt: new Date().toISOString(),
+          };
+        }),
+      };
+    });
+
+    return nextWeek;
+  };
+
   const upsertScheduleEntry = (
     scheduleId: string,
     itemId: string,
@@ -360,7 +392,19 @@ function App() {
       if (existingIndex >= 0) {
         const nextEntries = [...safeCurrent.scheduleEntries];
         nextEntries[existingIndex] = { ...nextEntries[existingIndex], ...patch };
-        return { ...safeCurrent, scheduleEntries: nextEntries };
+        return {
+          ...safeCurrent,
+          scheduleEntries: nextEntries,
+          schedules: safeCurrent.schedules.map((schedule) =>
+            schedule.id === scheduleId
+              ? {
+                  ...schedule,
+                  weekCount: Math.max(schedule.weekCount || 1, patch.week ?? 1),
+                  updatedAt: new Date().toISOString(),
+                }
+              : schedule,
+          ),
+        };
       }
 
       const nextEntry: ScheduleEntry = {
@@ -377,6 +421,15 @@ function App() {
       return {
         ...safeCurrent,
         scheduleEntries: [...safeCurrent.scheduleEntries, nextEntry],
+        schedules: safeCurrent.schedules.map((schedule) =>
+          schedule.id === scheduleId
+            ? {
+                ...schedule,
+                weekCount: Math.max(schedule.weekCount || 1, patch.week ?? 1),
+                updatedAt: new Date().toISOString(),
+              }
+            : schedule,
+        ),
       };
     });
   };
@@ -387,9 +440,21 @@ function App() {
   ) => {
     setAppState((current) => {
       const safeCurrent = current ?? fallbackState;
+      const existingEntry = safeCurrent.scheduleEntries.find((entry) => entry.id === entryId);
       return {
         ...safeCurrent,
         scheduleEntries: safeCurrent.scheduleEntries.map((entry) => (entry.id === entryId ? { ...entry, ...patch } : entry)),
+        schedules: existingEntry
+          ? safeCurrent.schedules.map((schedule) =>
+              schedule.id === existingEntry.scheduleId
+                ? {
+                    ...schedule,
+                    weekCount: Math.max(schedule.weekCount || 1, patch.week ?? existingEntry.week ?? 1),
+                    updatedAt: new Date().toISOString(),
+                  }
+                : schedule,
+            )
+          : safeCurrent.schedules,
       };
     });
   };
@@ -397,10 +462,16 @@ function App() {
   const removeScheduleEntry = (entryId: string) => {
     setAppState((current) => {
       const safeCurrent = current ?? fallbackState;
+      const existingEntry = safeCurrent.scheduleEntries.find((entry) => entry.id === entryId);
       return {
         ...safeCurrent,
         scheduleEntries: safeCurrent.scheduleEntries.filter((entry) => entry.id !== entryId),
         completedEntryIds: safeCurrent.completedEntryIds.filter((id) => id !== entryId),
+        schedules: existingEntry
+          ? safeCurrent.schedules.map((schedule) =>
+              schedule.id === existingEntry.scheduleId ? { ...schedule, updatedAt: new Date().toISOString() } : schedule,
+            )
+          : safeCurrent.schedules,
       };
     });
   };
@@ -426,7 +497,13 @@ function App() {
         sibling.sortOrder -= direction;
       }
       nextEntries[index] = { ...entry, sortOrder: Math.max(0, entry.sortOrder + direction) };
-      return { ...safeCurrent, scheduleEntries: nextEntries };
+      return {
+        ...safeCurrent,
+        scheduleEntries: nextEntries,
+        schedules: safeCurrent.schedules.map((schedule) =>
+          schedule.id === entry.scheduleId ? { ...schedule, updatedAt: new Date().toISOString() } : schedule,
+        ),
+      };
     });
   };
 
@@ -443,6 +520,9 @@ function App() {
         ...safeCurrent,
         scheduleEntries: safeCurrent.scheduleEntries.filter((entry) => !removedIds.has(entry.id)),
         completedEntryIds: safeCurrent.completedEntryIds.filter((entryId) => !removedIds.has(entryId)),
+        schedules: safeCurrent.schedules.map((schedule) =>
+          schedule.id === scheduleId ? { ...schedule, updatedAt: new Date().toISOString() } : schedule,
+        ),
       };
     });
   };
@@ -461,6 +541,9 @@ function App() {
           const nextIndex = orderedIds.indexOf(entry.id);
           return nextIndex >= 0 ? { ...entry, sortOrder: nextIndex + 1 } : entry;
         }),
+        schedules: safeCurrent.schedules.map((schedule) =>
+          schedule.id === scheduleId ? { ...schedule, updatedAt: new Date().toISOString() } : schedule,
+        ),
       };
     });
   };
@@ -581,6 +664,7 @@ function App() {
           onCreateSchedule={createSchedule}
           onUpdateSchedule={updateSchedule}
           onSetActiveSchedule={setActiveScheduleId}
+          onAddScheduleWeek={addScheduleWeek}
           onUpsertScheduleEntry={upsertScheduleEntry}
           onUpdateScheduleEntry={updateScheduleEntry}
           onRemoveScheduleEntry={removeScheduleEntry}

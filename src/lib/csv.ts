@@ -235,6 +235,7 @@ function getOrCreateImportSchedule(schedules: PracticeSchedule[], mode: ImportMo
     name: "Imported Schedule",
     description: "Schedule created from CSV placement data.",
     active: true,
+    weekCount: 1,
     createdAt: importedAt,
     updatedAt: importedAt,
   };
@@ -383,6 +384,17 @@ export function applyCsvImport(params: {
     importedAt,
     source: params.source,
   };
+
+  nextSchedules = nextSchedules.map((schedule) => {
+    const scheduledWeeks = nextScheduleEntries
+      .filter((entry) => entry.scheduleId === schedule.id)
+      .map((entry) => entry.week ?? 1);
+
+    return {
+      ...schedule,
+      weekCount: Math.max(schedule.weekCount || 1, scheduledWeeks.length > 0 ? Math.max(...scheduledWeeks) : 1),
+    };
+  });
 
   return {
     items: sortedItems,

@@ -31,6 +31,7 @@ export interface PracticeSchedule {
   name: string;
   description: string;
   active: boolean;
+  weekCount: number;
   createdAt: string;
   updatedAt: string;
 }
