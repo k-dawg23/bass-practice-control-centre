@@ -1,0 +1,357 @@
+type,site,course,module,lesson_title,url,skill_area,difficulty,estimated_minutes,week,day,sort_order
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 1 – Whole Notes,https://8020bass.com/technique-builders/plucking-hand/plucking-hand-1/,Technique,,,1,1,1
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 1 – Whole Notes,https://8020bass.com/technique-builders/plucking-hand/plucking-hand-1/,Technique,,,1,2,1
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 2 – Whole Notes (2),https://8020bass.com/technique-builders/plucking-hand/plucking-hand-2/,Technique,,,1,3,2
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 2 – Whole Notes (2),https://8020bass.com/technique-builders/plucking-hand/plucking-hand-2/,Technique,,,1,4,2
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 3 – Half Notes (1),https://8020bass.com/technique-builders/plucking-hand/plucking-hand-3/,Technique,,,1,5,3
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 3 – Half Notes (1),https://8020bass.com/technique-builders/plucking-hand/plucking-hand-3/,Technique,,,1,6,3
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 1,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-1/,Technique,,,1,1,26
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 1,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-1/,Technique,,,1,2,26
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 2,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-2/,Technique,,,1,3,27
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 2,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-2/,Technique,,,1,4,27
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 1,https://8020bass.com/technique-builders/notefinder/notefinder-1/,Technique,,,1,1,40
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 1,https://8020bass.com/technique-builders/notefinder/notefinder-1/,Technique,,,1,2,40
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 2,https://8020bass.com/technique-builders/notefinder/notefinder-2/,Technique,,,1,3,41
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 2,https://8020bass.com/technique-builders/notefinder/notefinder-2/,Technique,,,1,4,41
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 3,https://8020bass.com/technique-builders/notefinder/notefinder-3/,Technique,,,1,5,42
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 3,https://8020bass.com/technique-builders/notefinder/notefinder-3/,Technique,,,1,6,42
+lesson,8020 Bass,Technique Builders,Rhythmic Units,Introduction To 8th Note Rhythmic Units,https://8020bass.com/technique-builders/rhythmic-units/intro-rhythmic-unts/,Technique,,,1,1,54
+lesson,8020 Bass,Technique Builders,Rhythmic Units,Introduction To 8th Note Rhythmic Units,https://8020bass.com/technique-builders/rhythmic-units/intro-rhythmic-unts/,Technique,,,1,2,54
+lesson,8020 Bass,Technique Builders,Rhythmic Units,8th Note Rhythmic Unit 1,https://8020bass.com/technique-builders/rhythmic-units/rhythmic-units-1/,Technique,,,1,3,55
+lesson,8020 Bass,Technique Builders,Rhythmic Units,8th Note Rhythmic Unit 1,https://8020bass.com/technique-builders/rhythmic-units/rhythmic-units-1/,Technique,,,1,4,55
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 1 – Getting Started – Root Notes,https://8020bass.com/80-20-bass-2020/quick-start-guide/day1/,Fretboard,,,1,1,142
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 1 – Getting Started – Root Notes,https://8020bass.com/80-20-bass-2020/quick-start-guide/day1/,Fretboard,,,1,2,142
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 2 – Adding The 5th,https://8020bass.com/80-20-bass-2020/quick-start-guide/day2/,Devices,,,1,3,143
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 2 – Adding The 5th,https://8020bass.com/80-20-bass-2020/quick-start-guide/day2/,Devices,,,1,4,143
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 1 Don’t Imagine,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-1/,Songs,,,1,1,787
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 1 Don’t Imagine,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-1/,Songs,,,1,2,787
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 1 Don’t Imagine,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-1/,Songs,,,1,3,787
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 2 Have I Told You Recently,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-2/,Songs,,,1,4,788
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 2 Have I Told You Recently,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-2/,Songs,,,1,5,788
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 2 Have I Told You Recently,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-2/,Songs,,,1,6,788
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 4 – Half Notes (2),https://8020bass.com/technique-builders/plucking-hand/plucking-hand-4/,Technique,,,2,1,4
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 4 – Half Notes (2),https://8020bass.com/technique-builders/plucking-hand/plucking-hand-4/,Technique,,,2,2,4
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 5 – String Crossing (1),https://8020bass.com/technique-builders/plucking-hand/plucking-hand-5/,Technique,,,2,3,5
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 5 – String Crossing (1),https://8020bass.com/technique-builders/plucking-hand/plucking-hand-5/,Technique,,,2,4,5
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 6 – String Crossing (2),https://8020bass.com/technique-builders/plucking-hand/plucking-hand-6/,Technique,,,2,5,6
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 6 – String Crossing (2),https://8020bass.com/technique-builders/plucking-hand/plucking-hand-6/,Technique,,,2,6,6
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 3,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-3/,Technique,,,2,1,28
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 3,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-3/,Technique,,,2,2,28
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 4,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-4/,Technique,,,2,3,29
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 4,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-4/,Technique,,,2,4,29
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 4,https://8020bass.com/technique-builders/notefinder/notefinder-4/,Technique,,,2,1,43
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 4,https://8020bass.com/technique-builders/notefinder/notefinder-4/,Technique,,,2,2,43
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 5,https://8020bass.com/technique-builders/notefinder/notefinder-5/,Technique,,,2,3,44
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 5,https://8020bass.com/technique-builders/notefinder/notefinder-5/,Technique,,,2,4,44
+lesson,8020 Bass,Technique Builders,Rhythmic Units,8th Note Rhythmic Unit 2,https://8020bass.com/technique-builders/rhythmic-units/rhythmic-unit-2/,Technique,,,2,1,58
+lesson,8020 Bass,Technique Builders,Rhythmic Units,8th Note Rhythmic Unit 2,https://8020bass.com/technique-builders/rhythmic-units/rhythmic-unit-2/,Technique,,,2,2,58
+lesson,8020 Bass,Technique Builders,Rhythmic Units,8th Note Rhythmic Unit 2,https://8020bass.com/technique-builders/rhythmic-units/rhythmic-unit-2/,Technique,,,2,3,58
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 3 – The Major Triad,https://8020bass.com/80-20-bass-2020/quick-start-guide/day3/,Fretboard,,,2,1,144
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 3 – The Major Triad,https://8020bass.com/80-20-bass-2020/quick-start-guide/day3/,Fretboard,,,2,2,144
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 4 – The Minor Triad,https://8020bass.com/80-20-bass-2020/quick-start-guide/day4/,Fretboard,,,2,3,145
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 4 – The Minor Triad,https://8020bass.com/80-20-bass-2020/quick-start-guide/day4/,Fretboard,,,2,4,145
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 5 – Connecting Devices,https://8020bass.com/80-20-bass-2020/quick-start-guide/day5/,Devices,,,2,5,146
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 5 – Connecting Devices,https://8020bass.com/80-20-bass-2020/quick-start-guide/day5/,Devices,,,2,6,146
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 3 Hey John – A Rock Ballad,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-3/,Songs,,,2,1,789
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 3 Hey John – A Rock Ballad,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-3/,Songs,,,2,2,789
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 3 Hey John – A Rock Ballad,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-3/,Songs,,,2,3,789
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 3 Hey John – A Rock Ballad,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-3/,Songs,,,2,4,789
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 3 Hey John – A Rock Ballad,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-3/,Songs,,,2,5,789
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 3 Hey John – A Rock Ballad,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-3/,Songs,,,2,6,789
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 7 – String Crossing (3),https://8020bass.com/technique-builders/plucking-hand/plucking-hand-7/,Technique,,,3,1,7
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 7 – String Crossing (3),https://8020bass.com/technique-builders/plucking-hand/plucking-hand-7/,Technique,,,3,2,7
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 8 – String Crossing (4),https://8020bass.com/technique-builders/plucking-hand/plucking-hand-8/,Technique,,,3,3,8
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 8 – String Crossing (4),https://8020bass.com/technique-builders/plucking-hand/plucking-hand-8/,Technique,,,3,4,8
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 9 – Quarter Notes,https://8020bass.com/technique-builders/plucking-hand/plucking-hand-9/,Technique,,,3,5,9
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 9 – Quarter Notes,https://8020bass.com/technique-builders/plucking-hand/plucking-hand-9/,Technique,,,3,6,9
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 5,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-5/,Technique,,,3,1,30
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 5,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-5/,Technique,,,3,2,30
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 5,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-5/,Technique,,,3,3,30
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 6,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-6/,Technique,,,3,4,31
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 6,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-6/,Technique,,,3,5,31
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 6,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-6/,Technique,,,3,6,31
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 6,https://8020bass.com/technique-builders/notefinder/notefinder-6/,Technique,,,3,1,45
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 6,https://8020bass.com/technique-builders/notefinder/notefinder-6/,Technique,,,3,2,45
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 6,https://8020bass.com/technique-builders/notefinder/notefinder-6/,Technique,,,3,3,45
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 7,https://8020bass.com/technique-builders/notefinder/notefinder-7/,Technique,,,3,4,46
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 6,https://8020bass.com/technique-builders/notefinder/notefinder-6/,Technique,,,3,5,45
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 6,https://8020bass.com/technique-builders/notefinder/notefinder-6/,Technique,,,3,6,45
+lesson,8020 Bass,Technique Builders,Rhythmic Units,8th Note Rhythmic Unit 3,https://8020bass.com/technique-builders/rhythmic-units/rhythmic-unit-3/,Technique,,,3,1,61
+lesson,8020 Bass,Technique Builders,Rhythmic Units,8th Note Rhythmic Unit 3,https://8020bass.com/technique-builders/rhythmic-units/rhythmic-unit-3/,Technique,,,3,2,61
+lesson,8020 Bass,Technique Builders,Rhythmic Units,8th Note Rhythmic Unit 3,https://8020bass.com/technique-builders/rhythmic-units/rhythmic-unit-3/,Technique,,,3,3,61
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 6 – Deliberate Composition 1,https://8020bass.com/80-20-bass-2020/quick-start-guide/day6/,Composition,,,3,4,147
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 7 – Deliberate Composition 2,https://8020bass.com/80-20-bass-2020/quick-start-guide/day7/,Composition,,,3,5,148
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 8 – Deliberate Composition 3,https://8020bass.com/80-20-bass-2020/quick-start-guide/day8/,Composition,,,3,6,149
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 4 Every Country Breath,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-4/,Songs,,,3,1,790
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 4 Every Country Breath,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-4/,Songs,,,3,2,790
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 5 Bad Moon Falling,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-5/,Songs,,,3,3,791
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 5 Bad Moon Falling,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-5/,Songs,,,3,4,791
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 10 – Quarter Note String Crossing,https://8020bass.com/technique-builders/plucking-hand/plucking-hand-10/,Technique,,,4,1,10
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 10 – Quarter Note String Crossing,https://8020bass.com/technique-builders/plucking-hand/plucking-hand-10/,Technique,,,4,2,10
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 11 – Quarter Note String Crossing (2),https://8020bass.com/technique-builders/plucking-hand/plucking-hand-11/,Technique,,,4,3,11
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 11 – Quarter Note String Crossing (2),https://8020bass.com/technique-builders/plucking-hand/plucking-hand-11/,Technique,,,4,4,11
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 12,https://8020bass.com/technique-builders/plucking-hand/plucking-hand-12/,Technique,,,4,5,12
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique,Plucking Hand 12,https://8020bass.com/technique-builders/plucking-hand/plucking-hand-12/,Technique,,,4,6,12
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 7,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-7/,Technique,,,4,1,32
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 7,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-7/,Technique,,,4,2,32
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 8,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-8/,Technique,,,4,3,33
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 8,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-8/,Technique,,,4,4,33
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 8,https://8020bass.com/technique-builders/notefinder/notefinder-8/,Technique,,,4,1,47
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 8,https://8020bass.com/technique-builders/notefinder/notefinder-8/,Technique,,,4,2,47
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 9,https://8020bass.com/technique-builders/notefinder/notefinder-9/,Technique,,,4,3,48
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 9,https://8020bass.com/technique-builders/notefinder/notefinder-9/,Technique,,,4,4,48
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 10,https://8020bass.com/technique-builders/notefinder/notefinder-10/,Technique,,,4,5,49
+lesson,8020 Bass,Technique Builders,Notefinder,Notefinder 10,https://8020bass.com/technique-builders/notefinder/notefinder-10/,Technique,,,4,6,49
+lesson,8020 Bass,Technique Builders,Rhythmic Units,8th Note Rhythmic Unit 4,https://8020bass.com/technique-builders/rhythmic-units/rhythmic-unit-4/,Technique,,,4,1,62
+lesson,8020 Bass,Technique Builders,Rhythmic Units,8th Note Rhythmic Unit 4,https://8020bass.com/technique-builders/rhythmic-units/rhythmic-unit-4/,Technique,,,4,2,62
+lesson,8020 Bass,Technique Builders,Rhythmic Units,8th Note Rhythmic Unit 5,https://8020bass.com/technique-builders/rhythmic-units/rhythmic-unit-5/,Technique,,,4,3,65
+lesson,8020 Bass,Technique Builders,Rhythmic Units,8th Note Rhythmic Unit 5,https://8020bass.com/technique-builders/rhythmic-units/rhythmic-unit-5/,Technique,,,4,4,65
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 9 – Deliberate Composition 4,https://8020bass.com/80-20-bass-2020/quick-start-guide/day9/,Composition,,,4,3,150
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 10 – Deliberate Composition 5,https://8020bass.com/80-20-bass-2020/quick-start-guide/day10/,Composition,,,4,4,151
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 11 Quarter Note To 8th Note,https://8020bass.com/80-20-bass-2020/quick-start-guide/day11/,Devices,,,4,5,152
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 12 The R-5-8 Device And First Modifying Device,https://8020bass.com/80-20-bass-2020/quick-start-guide/day12/,Devices,,,4,6,153
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 6 Love Me Don’t,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-6/,Songs,,,4,1,792
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 6 Love Me Don’t,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-6/,Songs,,,4,2,792
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 7 Blue River,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-7/,Songs,,,4,3,793
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 7 Blue River,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-7/,Songs,,,4,4,793
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 8 Country Two Beat Blues,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-8/,Songs,,,4,5,794
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 8 Country Two Beat Blues,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-8/,Songs,,,4,6,794
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 13,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-13/,Technique,,,5,1,13
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 13,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-13/,Technique,,,5,2,13
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 14,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-14/,Technique,,,5,3,14
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 14,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-14/,Technique,,,5,4,14
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 15,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-15/,Technique,,,5,5,15
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 15,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-15/,Technique,,,5,6,15
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 9,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-9/,Technique,,,5,1,34
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 9,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-9/,Technique,,,5,2,34
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 10,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-10/,Technique,,,5,3,35
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 10,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-10/,Technique,,,5,4,35
+lesson,8020 Bass,Fretboard Mastery,Level 2 to 5,Level 2 Root Note And Cycle,https://8020bass.com/fretboard-mastery/level-2-to-5/level-2/,Fretboard,,,5,5,79
+lesson,8020 Bass,Fretboard Mastery,Level 2 to 5,Level 3 Roots And Fifths,https://8020bass.com/fretboard-mastery/level-2-to-5/level-3/,Fretboard,,,5,6,80
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 1,L1 – Device 1 + 10 Rhythms + CP2,https://8020bass.com/htpb-8020dm-level-1/week-1/lesson-1-2/,Rhythm,,,5,1,83
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 1,L1 – Device 1 + 10 Rhythms + CP2,https://8020bass.com/htpb-8020dm-level-1/week-1/lesson-1-2/,Rhythm,,,5,2,83
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 1,Lesson 2 Device 1 + 10 Rhythms + CP1,https://8020bass.com/htpb-8020dm-level-1/week-1/lesson-2/,Rhythm,,,5,3,84
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 1,Lesson 3 Cycle of 5ths/12 Keys,https://8020bass.com/htpb-8020dm-level-1/week-1/lesson-3/,Devices,,,5,4,85
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 1,Lesson 4 Device 2 + CP2,https://8020bass.com/htpb-8020dm-level-1/week-1/lesson-4/,Devices,,,5,5,86
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 1,Lesson 5 Devices At Different Rhythmic Levels,https://8020bass.com/htpb-8020dm-level-1/week-1/lesson-5/,Rhythm,,,5,6,87
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 9 Dance The Day Away,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-9/,Songs,,,5,1,795
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 9 Dance The Day Away,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-9/,Songs,,,5,2,795
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 10 Rock And Roll Woman,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-10/,Songs,,,5,3,796
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 10 Rock And Roll Woman,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-10/,Songs,,,5,4,796
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 11 Rolling Rock Music,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-11/,Songs,,,5,5,797
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 11 Rolling Rock Music,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-11/,Songs,,,5,6,797
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 16,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-16/,Technique,,,6,1,16
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 16,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-16/,Technique,,,6,2,16
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 17,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-17/,Technique,,,6,3,17
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 17,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-17/,Technique,,,6,4,17
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 18,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-18/,Technique,,,6,5,18
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 18,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-18/,Technique,,,6,6,18
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 11,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-11/,Technique,,,6,1,36
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 11,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-11/,Technique,,,6,2,36
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 12,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-12/,Technique,,,6,3,37
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand 12,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-12/,Technique,,,6,4,37
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 2,Lesson 6 Device 2 + CP2 All 12 Keys,https://8020bass.com/htpb-8020dm-level-1/week-2/lesson-6/,Devices,,,6,1,88
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 2,Lesson 7 Using 5ths In Bass Lines,https://8020bass.com/htpb-8020dm-level-1/week-2/lesson-7/,Composition,,,6,2,89
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 2,Lesson 8 Device 3 + CP3,https://8020bass.com/htpb-8020dm-level-1/week-2/lesson-8/,Devices,,,6,3,90
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 2,Lesson 9 Device 3 All 12 Keys,https://8020bass.com/htpb-8020dm-level-1/week-2/lesson-9/,Devices,,,6,4,91
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 2,Lesson 10 Device 4,https://8020bass.com/htpb-8020dm-level-1/week-2/lesson-10/,Devices,,,6,5,92
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 12 Blue Sugar,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-12/,Songs,,,6,1,798
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 13 Red Suede Shoes,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-13/,Songs,,,6,2,799
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 14 Motown Soul Ballad,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-14/,Songs,,,6,3,800
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 15 Dire Straits Style Ballad,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-15/,Songs,,,6,4,801
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 19,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-19/,Technique,,,7,1,19
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 19,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-19/,Technique,,,7,2,19
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 20,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-20/,Technique,,,7,3,20
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 20,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-20/,Technique,,,7,4,20
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 21,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-21/,Technique,,,7,5,21
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 21,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-21/,Technique,,,7,6,21
+lesson,8020 Bass,Fretboard Mastery,Level 2 to 5,Level 4 Roots And Major Thirds,https://8020bass.com/fretboard-mastery/level-2-to-5/level-4/,Fretboard,,,7,1,81
+lesson,8020 Bass,Fretboard Mastery,Level 2 to 5,Level 4 Roots And Major Thirds,https://8020bass.com/fretboard-mastery/level-2-to-5/level-4/,Fretboard,,,7,2,81
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 3,Lesson 11 Device 4 + CP10,https://8020bass.com/htpb-8020dm-level-1/week-3/lesson-11/,Devices,,,7,1,93
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 3,Lesson 12 Cycle Track Approach To Practicing In All 12 Keys,https://8020bass.com/htpb-8020dm-level-1/week-3/lesson-12/,Devices,,,7,2,94
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 3,Lesson 13 Device 4 + CP10 All 12 Keys,https://8020bass.com/htpb-8020dm-level-1/week-3/lesson-13/,Devices,,,7,3,95
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 3,Lesson 14 Device 5,https://8020bass.com/htpb-8020dm-level-1/week-3/lesson-14/,Devices,,,7,4,96
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 3,Lesson 15 Device 5 + Cycle of 5ths,https://8020bass.com/htpb-8020dm-level-1/week-3/lesson-15/,Devices,,,7,5,97
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 1,Unit 17 – Device 6 – The Minor Triad,https://8020bass.com/80-20-bass-2020/track1-part1/unit-17/,Fretboard,,,7,6,173
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 16 Beatles Style Ballad,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-16/,Songs,,,7,1,802
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 16 Beatles Style Ballad,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-16/,Songs,,,7,2,802
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 17 Fleetwood Mac Style Rock,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-17/,Songs,,,7,3,803
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 17 Fleetwood Mac Style Rock,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-17/,Songs,,,7,4,803
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 18 Eagles Style Rock,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-18/,Songs,,,7,5,804
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 18 Eagles Style Rock,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-18/,Songs,,,7,6,804
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 22,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-22/,Technique,,,8,1,22
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 22,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-22/,Technique,,,8,2,22
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 23,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-23/,Technique,,,8,3,23
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 23,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-23/,Technique,,,8,4,23
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 24,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-24/,Technique,,,8,5,24
+lesson,8020 Bass,Technique Builders,Plucking Hand Technique (2),Plucking Hand 24,https://8020bass.com/technique-builders/plucking-hand-2/plucking-hand-24/,Technique,,,8,6,24
+lesson,8020 Bass,Fretboard Mastery,Level 2 to 5,"Level 5 Roots, Fifths And Thirds",https://8020bass.com/fretboard-mastery/level-2-to-5/level-5/,Fretboard,,,8,1,82
+lesson,8020 Bass,Fretboard Mastery,Level 2 to 5,"Level 5 Roots, Fifths And Thirds",https://8020bass.com/fretboard-mastery/level-2-to-5/level-5/,Fretboard,,,8,2,82
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 4,Lesson 16 Device 5 + CCPs,https://8020bass.com/htpb-8020dm-level-1/week-4/lesson-16/,Devices,,,8,1,98
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 4,Lesson 17 Approach Notes,https://8020bass.com/htpb-8020dm-level-1/week-4/lesson-17/,Devices,,,8,2,99
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 4,Lesson 18 Deliberate Composition,https://8020bass.com/htpb-8020dm-level-1/week-4/lesson-18/,Composition,,,8,3,100
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 4,Lesson 19 Deliberate Composition Part 2,https://8020bass.com/htpb-8020dm-level-1/week-4/lesson-19/,Composition,,,8,4,101
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 4,Lesson 20 Deliberate Composition Part 3,https://8020bass.com/htpb-8020dm-level-1/week-4/lesson-20/,Composition,,,8,5,102
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 19 Uptempo Ska Style Song,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-19/,Songs,,,8,1,805
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 19 Uptempo Ska Style Song,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-19/,Songs,,,8,2,805
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 20 Doors Style Rock,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-20/,Songs,,,8,3,806
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 20 Doors Style Rock,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-20/,Songs,,,8,4,806
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 5,Lesson 21 Device 7,https://8020bass.com/htpb-8020dm-level-1/week-5/lesson-21/,Devices,,,9,1,108
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 5,Lesson 22 Device 7 Origin Exercises,https://8020bass.com/htpb-8020dm-level-1/week-5/lesson-22/,Devices,,,9,2,109
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 5,Lesson 23 I to V7 Practice Environment,https://8020bass.com/htpb-8020dm-level-1/week-5/lesson-23/,Devices,,,9,3,110
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 5,Lesson 24 Device 10,https://8020bass.com/htpb-8020dm-level-1/week-5/lesson-24/,Devices,,,9,4,111
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 5,Lesson 25 Device 10 + CCP3,https://8020bass.com/htpb-8020dm-level-1/week-5/lesson-25-2/,Devices,,,9,5,112
+lesson,8020 Bass,Million Dollar Basslines,Introduction,1. The Secret Language Of Bass,https://8020bass.com/million-dollar-basslines/introduction/1-secret-language/,Composition,,,9,1,702
+lesson,8020 Bass,Million Dollar Basslines,Introduction,2. How Come The Pros Know This – But No-One Else Does,https://8020bass.com/million-dollar-basslines/introduction/2-how-come/,Composition,,,9,1,703
+lesson,8020 Bass,Million Dollar Basslines,Introduction,3. But There’s Hope For Bass Players Who Don’t Hear Lines Like This,https://8020bass.com/million-dollar-basslines/introduction/2-but-theres-hope/,Composition,,,9,2,704
+lesson,8020 Bass,Million Dollar Basslines,Introduction,4. The 10 Minute Blues Bass Line Exercise,https://8020bass.com/million-dollar-basslines/introduction/4-10-minute/,Composition,,,9,2,705
+lesson,8020 Bass,Million Dollar Basslines,Introduction,5. Sidebar 1,https://8020bass.com/million-dollar-basslines/introduction/5-sidebar1/,Composition,,,9,3,706
+lesson,8020 Bass,Million Dollar Basslines,Introduction,6. Iterating the C7 Blues,https://8020bass.com/million-dollar-basslines/introduction/6-iterating/,Composition,,,9,3,707
+lesson,8020 Bass,Million Dollar Basslines,Introduction,7. What’s In This Book For You,https://8020bass.com/million-dollar-basslines/introduction/7-wiify/,Composition,,,9,4,708
+lesson,8020 Bass,Million Dollar Basslines,Introduction,8. What’s In This Book For Me,https://8020bass.com/million-dollar-basslines/introduction/8-wiifm/,Composition,,,9,4,709
+lesson,8020 Bass,Million Dollar Basslines,Introduction,9. Overview Of The Book,https://8020bass.com/million-dollar-basslines/introduction/9-overview/,Composition,,,9,5,710
+lesson,8020 Bass,Million Dollar Basslines,Introduction,10. Before We Get Started – Do the C7 Blues Exercises,https://8020bass.com/million-dollar-basslines/introduction/10-before/,Composition,,,9,5,711
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),22 – Device 1 The Root Note,https://8020bass.com/million-dollar-basslines/section1-devices/22-device-1/,Fretboard,,,9,1,723
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),22 – Device 1 The Root Note,https://8020bass.com/million-dollar-basslines/section1-devices/22-device-1/,Fretboard,,,9,2,723
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),23 – Device 2 The Root And Fifth,https://8020bass.com/million-dollar-basslines/section1-devices/23-device-2/,Fretboard,,,9,3,724
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),23 – Device 2 The Root And Fifth,https://8020bass.com/million-dollar-basslines/section1-devices/23-device-2/,Fretboard,,,9,4,724
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),24 – Device 3 The Root And Octave,https://8020bass.com/million-dollar-basslines/section1-devices/24-device-3/,Fretboard,,,9,5,725
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),24 – Device 3 The Root And Octave,https://8020bass.com/million-dollar-basslines/section1-devices/24-device-3/,Fretboard,,,9,6,725
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 21 Stax Style Soul,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-21/,Songs,,,9,1,807
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 22 Minor Blues,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-22/,Songs,,,9,2,808
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 23 Pop Rock Blues With Bridge,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-23/,Songs,,,9,3,809
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 24 Stones Style Rock Song,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-24/,Songs,,,9,4,810
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #1 to #25,Song 25 Half A Rock Song,https://8020bass.com/50-songs-level-1/50-song-learning-sequence/songs-25/,Songs,,,9,5,811
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 6,Lesson 26 Chord Progressions In All 12 Keys,https://8020bass.com/htpb-8020dm-level-1/week-6/lesson-26/,Devices,,,10,1,113
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 6,Lesson 27 Connecting Device 1,https://8020bass.com/htpb-8020dm-level-1/week-6/lesson-27/,Devices,,,10,2,114
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 6,Lesson 28 Deliberate Composition – Creating Your Own Practice Exercises,https://8020bass.com/htpb-8020dm-level-1/week-6/lesson-28/,Composition,,,10,3,115
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 6,Lesson 29 Device 9,https://8020bass.com/htpb-8020dm-level-1/week-6/lesson-29/,Devices,,,10,4,116
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 6,Lesson 30 Device 6,https://8020bass.com/htpb-8020dm-level-1/week-6/lesson-30/,Devices,,,10,5,117
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),25 – Device 4 The Root Fifth And Octave,https://8020bass.com/million-dollar-basslines/section1-devices/25-device-4-2/,Fretboard,,,10,1,726
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),25 – Device 4 The Root Fifth And Octave,https://8020bass.com/million-dollar-basslines/section1-devices/25-device-4-2/,Fretboard,,,10,2,726
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),26 – Device 5 The Major Triad,https://8020bass.com/million-dollar-basslines/section1-devices/26-device-5/,Fretboard,,,10,3,727
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),26 – Device 5 The Major Triad,https://8020bass.com/million-dollar-basslines/section1-devices/26-device-5/,Fretboard,,,10,4,727
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),27 – Device 6 The Minor Triad,https://8020bass.com/million-dollar-basslines/section1-devices/27-device-6/,Fretboard,,,10,5,728
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),27 – Device 6 The Minor Triad,https://8020bass.com/million-dollar-basslines/section1-devices/27-device-6/,Fretboard,,,10,6,728
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),28 – Device 7 The R-3-4-Ch/8-3-4-Ch,https://8020bass.com/million-dollar-basslines/section1-devices/28-device-7/,Composition,,,10,6,729
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #26 to #50,Song 26 Country Rock Song,https://8020bass.com/50-songs-level-1/50-song-learning-sequence-2/songs-26/,Songs,,,10,1,813
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #26 to #50,Song 27 Otis Style Soul,https://8020bass.com/50-songs-level-1/50-song-learning-sequence-2/songs-27/,Songs,,,10,2,814
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #26 to #50,Song 28 Stones Style Rock (2),https://8020bass.com/50-songs-level-1/50-song-learning-sequence-2/songs-28/,Songs,,,10,3,815
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #26 to #50,Song 29 Uptempo Motown Style,https://8020bass.com/50-songs-level-1/50-song-learning-sequence-2/songs-29/,Songs,,,10,4,816
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #26 to #50,Song 30 G7 Rock Blues,https://8020bass.com/50-songs-level-1/50-song-learning-sequence-2/songs-30/,Songs,,,10,5,817
+lesson,8020 Bass,Technique Builders,Fretting Hand Technique,Fretting Hand Articulations,https://8020bass.com/technique-builders/fretting-hand/fretting-hand-13/,Technique,,,11,1,38
+lesson,8020 Bass,80-20 Device Method - Level 1,Composition Week,What Makes A Good Bass Line 1,https://8020bass.com/htpb-8020dm-level-1/composition-week/good-bass-line-1/,Composition,,,11,1,103
+lesson,8020 Bass,80-20 Device Method - Level 1,Composition Week,What Makes A Good Bass Line 2,https://8020bass.com/htpb-8020dm-level-1/composition-week/good-bass-line-2/,Composition,,,11,2,104
+lesson,8020 Bass,80-20 Device Method - Level 1,Composition Week,What Makes A Good Bass Line 3,https://8020bass.com/htpb-8020dm-level-1/composition-week/makes-good-bass-line-3/,Composition,,,11,3,105
+lesson,8020 Bass,80-20 Device Method - Level 1,Composition Week,What Makes A Good Bass Line 4,https://8020bass.com/htpb-8020dm-level-1/composition-week/good-bass-line-3/,Composition,,,11,4,106
+lesson,8020 Bass,80-20 Device Method - Level 1,Composition Week,What Makes A Good Bass Line 5,https://8020bass.com/htpb-8020dm-level-1/composition-week/good-bass-line-5/,Composition,,,11,5,107
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 7,Lesson 31 More Device 6,https://8020bass.com/htpb-8020dm-level-1/week-7/lesson-31/,Devices,,,11,1,118
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 7,Lesson 32 Connnecting Device 2,https://8020bass.com/htpb-8020dm-level-1/week-7/lesson-32/,Devices,,,11,2,119
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 7,Lesson 33 Device 9,https://8020bass.com/htpb-8020dm-level-1/week-7/lesson-33/,Devices,,,11,3,120
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 7,Lesson 34 Chord Progression 6,https://8020bass.com/htpb-8020dm-level-1/week-7/lesson-34/,Devices,,,11,4,121
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 7,Lesson 35 Chord Progression 7,https://8020bass.com/htpb-8020dm-level-1/week-7/lesson-35/,Devices,,,11,5,122
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Quick Start Guide/Bonus Material,Day 14 The R-3-5-6/8-6-5-3 Device & More Deliberate Composition,https://8020bass.com/80-20-bass-2020/quick-start-guide/day14/,Composition,,,11,1,154
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 1,Unit 20 – Introduction To Deliberate Composition,https://8020bass.com/80-20-bass-2020/track1-part1/unit-20/,Composition,,,11,1,176
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 1,Unit 21 – What Makes A Good Bass Line 1,https://8020bass.com/80-20-bass-2020/track1-part1/unit-21/,Composition,,,11,1,177
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 1,Unit 22 – What Makes A Good Bass Line 2,https://8020bass.com/80-20-bass-2020/track1-part1/unit-22/,Composition,,,11,2,178
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 1,Unit 23- What Makes A Good Bass Line 3,https://8020bass.com/80-20-bass-2020/track1-part1/unit-23/,Composition,,,11,2,179
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 1,Unit 24- What Makes A Good Bass Line 4,https://8020bass.com/80-20-bass-2020/track1-part1/unit-24/,Composition,,,11,2,180
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 1,Unit 25 – What Makes A Good Bass Line 5,https://8020bass.com/80-20-bass-2020/track1-part1/unit-25/,Composition,,,11,2,181
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 1,Unit 26 – Deliberate Composition 1,https://8020bass.com/80-20-bass-2020/track1-part1/unit-26/,Composition,,,11,3,182
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 1,Unit 27 – Deliberate Composition 2,https://8020bass.com/80-20-bass-2020/track1-part1/unit-27/,Composition,,,11,3,183
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 1,Unit 28 – Deliberate Composition 3,https://8020bass.com/80-20-bass-2020/track1-part1/unit-28/,Composition,,,11,3,184
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 1,Unit 29 – Deliberate Composition 4,https://8020bass.com/80-20-bass-2020/track1-part1/unit-29/,Composition,,,11,3,185
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 1,Unit 30 – Deliberate Composition Mistakes,https://8020bass.com/80-20-bass-2020/track1-part1/unit-30/,Composition,,,11,4,186
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 2,Unit 36 – Deliberate Composition 5,https://8020bass.com/80-20-bass-2020/track1-part2/unit-36/,Composition,,,11,4,192
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 2,Day 44 – Deliberate Composition 6,https://8020bass.com/80-20-bass-2020/track1-part2/unit-44/,Composition,,,11,4,200
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 2,Unit 45 – Deliberate Composition 7,https://8020bass.com/80-20-bass-2020/track1-part2/unit-45/,Composition,,,11,4,201
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 2,Unit 56 – Deliberate Composition 8,https://8020bass.com/80-20-bass-2020/track1-part2/unit-56/,Composition,,,11,5,212
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 2,Unit 57 – Deliberate Composition 9,https://8020bass.com/80-20-bass-2020/track1-part2/unit-57/,Composition,,,11,5,213
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 2 Part 1,Unit 64 Deliberate Composition 10,https://8020bass.com/80-20-bass-2020/track2-part1/unit-64/,Composition,,,11,5,221
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 2 Part 1,Unit 90 Iterative Deliberate Composition,https://8020bass.com/80-20-bass-2020/track2-part1/unit-90/,Composition,,,11,5,247
+lesson,8020 Bass,Million Dollar Basslines,Section 4 – Deliberate Composition,71. Introduction To Deliberate Composition,https://8020bass.com/million-dollar-basslines/section4-deliberate-composition/71-introducing-dc/,Composition,,,11,6,773
+lesson,8020 Bass,Million Dollar Basslines,Section 4 – Deliberate Composition,72. Creating An 8 Bar Bass Line Using Deliberate Composition,https://8020bass.com/million-dollar-basslines/section4-deliberate-composition/72-8-bar/,Composition,,,11,6,774
+lesson,8020 Bass,Million Dollar Basslines,Section 4 – Deliberate Composition,73. Auditing Your Deliberate Composition,https://8020bass.com/million-dollar-basslines/section4-deliberate-composition/73-auditing/,Composition,,,11,6,775
+lesson,8020 Bass,Million Dollar Basslines,Section 4 – Deliberate Composition,74. The Six Benefits Of Deliberate Composition,https://8020bass.com/million-dollar-basslines/section4-deliberate-composition/74-six-benefits/,Composition,,,11,6,776
+lesson,8020 Bass,Million Dollar Basslines,Section 4 – Deliberate Composition,75. More Uses Of Deliberate Composition,https://8020bass.com/million-dollar-basslines/section4-deliberate-composition/75-more/,Composition,,,11,6,777
+lesson,8020 Bass,Million Dollar Basslines,Section 4 – Deliberate Composition,76. Creating Origin Exercises With Deliberate Composition,https://8020bass.com/million-dollar-basslines/section4-deliberate-composition/76-creating/,Composition,,,11,6,778
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #26 to #50,Song 31 Rocking The Mac,https://8020bass.com/50-songs-level-1/50-song-learning-sequence-2/songs-31/,Songs,,,11,1,818
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #26 to #50,Song 32 Booker T Plays Elvis,https://8020bass.com/50-songs-level-1/50-song-learning-sequence-2/songs-32/,Songs,,,11,2,819
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #26 to #50,Song 33 Soulful Son,https://8020bass.com/50-songs-level-1/50-song-learning-sequence-2/songs-32-2/,Songs,,,11,3,820
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #26 to #50,Song 34 Just Like You Too,https://8020bass.com/50-songs-level-1/50-song-learning-sequence-2/songs-34/,Songs,,,11,4,821
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #26 to #50,Song 35 First Day,https://8020bass.com/50-songs-level-1/50-song-learning-sequence-2/songs-35/,Songs,,,11,5,822
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 8,Lesson 36 Chord Progression 8,https://8020bass.com/htpb-8020dm-level-1/week-8/lesson-36/,Devices,,,12,1,123
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 8,"Lesson 37 Bass Line Study 1, 2 and 3",https://8020bass.com/htpb-8020dm-level-1/week-8/lesson-37/,Composition,,,12,2,124
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 8,"Lesson 38 Bass Line Studies 4,5 and 6",https://8020bass.com/htpb-8020dm-level-1/week-8/lesson-38/,Composition,,,12,3,125
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 8,"Lesson 39 Bass Line Studies 7,8 And 9",https://8020bass.com/htpb-8020dm-level-1/week-8/lesson-39/,Composition,,,12,4,126
+lesson,8020 Bass,80-20 Device Method - Level 1,Week 8,Lesson 40 Summary Lesson,https://8020bass.com/htpb-8020dm-level-1/week-8/lesson-40/,Devices,,,12,5,127
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 1 Part 2,Unit 49 – Deconstruction of 3 Original Compositions,https://8020bass.com/80-20-bass-2020/track1-part2/unit-49/,Composition,,,12,1,205
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 3 Part 2,Unit 160 16th Note Basslines 1,https://8020bass.com/80-20-bass-2020/track3-part-2/unit-160/,Composition,,,12,2,318
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 3 Part 2,Unit 161 16th Note Basslines 2,https://8020bass.com/80-20-bass-2020/track3-part-2/unit-161/,Composition,,,12,3,319
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 3 Part 2,Unit 162 16th Note Basslines 3,https://8020bass.com/80-20-bass-2020/track3-part-2/unit-162/,Composition,,,12,4,320
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 4 Part 1,Unit 183 – Introduction To Stage 3 16th Note Bass Lines,https://8020bass.com/80-20-bass-2020/track4-part-1/unit-183/,Composition,,,12,5,341
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 4 Part 2,Unit 220 Bass Line Modelling,https://8020bass.com/80-20-bass-2020/track4-part-2/unit-220/,Composition,,,12,6,379
+lesson,8020 Bass,80-20 Bass – 2025 Onwards,Track 4 Part 2,Unit 222 Building Your Model Of Bass Lines,https://8020bass.com/80-20-bass-2020/track4-part-2/unit-222/,Composition,,,12,6,381
+lesson,8020 Bass,Real World Sight Reading 1,Lesson 9,L9 Part 2 Working Towards Quarter Note Basslines with Four Pitches Per Bar,https://8020bass.com/real-world-sight-reading-1/lesson-9/part-2/,Composition,,,12,1,561
+lesson,8020 Bass,Real World Sight Reading 1,Lesson 10,L10 Part 1 – Working towards Quarter Note Basslines,https://8020bass.com/real-world-sight-reading-1/lesson-10/part-1/,Composition,,,12,2,567
+lesson,8020 Bass,Real World Sight Reading 1,Lesson 10,L10 Part 2 – Working towards Quarter Note Basslines (2),https://8020bass.com/real-world-sight-reading-1/lesson-10/part-2/,Composition,,,12,3,568
+lesson,8020 Bass,Real World Sight Reading 1,Lesson 21,L21 Part 1 Practicing Position Shifting Using Basslines,https://8020bass.com/real-world-sight-reading-1/lesson-21/part-1/,Composition,,,12,4,648
+lesson,8020 Bass,Real World Sight Reading 1,Lesson 22,Part 1 Practicing Position Shifting Using Basslines (Cont),https://8020bass.com/real-world-sight-reading-1/lesson-22/part-1/,Composition,,,12,5,655
+lesson,8020 Bass,Real World Sight Reading 1,Lesson 27,L27 Part 2 Practicing Transitions To And From 5th Position Using Bass Lines,https://8020bass.com/real-world-sight-reading-1/lesson-27/part-2/,Composition,,,12,1,691
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),11. So What Is A Device?,https://8020bass.com/million-dollar-basslines/section1-devices/11-so-what/,Composition,,,12,1,712
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),12. The Three Functions A Bass Line Has To Do,https://8020bass.com/million-dollar-basslines/section1-devices/12-three-functions/,Composition,,,12,1,713
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),13. How Many Devices Are There – And How Many Do You Need To Know?,https://8020bass.com/million-dollar-basslines/section1-devices/13-how/,Composition,,,12,1,714
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),15 – Introducing Approach Notes,https://8020bass.com/million-dollar-basslines/section1-devices/15-introductng/,Composition,,,12,1,716
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),16 – Chromatic Approach Notes,https://8020bass.com/million-dollar-basslines/section1-devices/16-chromatic/,Composition,,,12,1,717
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),17 – Dominant Approach Notes,https://8020bass.com/million-dollar-basslines/section1-devices/17-dominant/,Composition,,,12,1,718
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),18 – Scalar Approach Notes,https://8020bass.com/million-dollar-basslines/section1-devices/18-scalar/,Composition,,,12,2,719
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),19 – Arpeggio Approach Notes,https://8020bass.com/million-dollar-basslines/section1-devices/19-arpeggio/,Composition,,,12,2,720
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),20 – Octave Approach Notes,https://8020bass.com/million-dollar-basslines/section1-devices/20-octave/,Composition,,,12,2,721
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),21 – The First 15 Devices,https://8020bass.com/million-dollar-basslines/section1-devices/21-first15/,Composition,,,12,2,722
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 1),29 – Device 8 The R-8-b7-5,https://8020bass.com/million-dollar-basslines/section1-devices/29-device-8/,Composition,,,12,2,730
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 2),30 – Device 9 The R-3-5-6/8-6-5-3,https://8020bass.com/million-dollar-basslines/section1-devices-2/30-device-9/,Composition,,,12,2,731
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 2),31 – Device 10 The 8-b7-6-5 Device,https://8020bass.com/million-dollar-basslines/section1-devices-2/31-device-10/,Composition,,,12,2,732
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 2),32 – Device 11 The 8-6-5-6/8-6-5-8 Device,https://8020bass.com/million-dollar-basslines/section1-devices-2/32-device-11/,Composition,,,12,2,733
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 2),33 – Device 12 The R-2-3 Device,https://8020bass.com/million-dollar-basslines/section1-devices-2/33-device-12/,Composition,,,12,3,734
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 2),34 – Device 13 The R-lc-R-lc Device (and R-5-R-ch),https://8020bass.com/million-dollar-basslines/section1-devices-2/34-device-13/,Composition,,,12,3,735
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 2),35 – Device 14 The 8-5-b7-Ch/8-5-b7-8 Device,https://8020bass.com/million-dollar-basslines/section1-devices-2/35-device-14/,Composition,,,12,3,736
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 2),36 – Device 15 The R-5-b7-8 Device,https://8020bass.com/million-dollar-basslines/section1-devices-2/36-device-15/,Composition,,,12,3,737
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 2),37 Sidebar 2,https://8020bass.com/million-dollar-basslines/section1-devices-2/37-sidebar2/,Composition,,,12,3,738
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 2),38 Introducing Modifying Devices,https://8020bass.com/million-dollar-basslines/section1-devices-2/38-introducing/,Composition,,,12,3,739
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 2),39 Modifying Device 1 – The Grace Note Slur,https://8020bass.com/million-dollar-basslines/section1-devices-2/39-md1-2/,Composition,,,12,4,740
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 2),40 Modifying Device 2 – The Open String Bounce,https://8020bass.com/million-dollar-basslines/section1-devices-2/40-md2/,Composition,,,12,4,741
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 2),42 Modifying Device 4 – The Octave,https://8020bass.com/million-dollar-basslines/section1-devices-2/42-md4/,Composition,,,12,4,743
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 2),43 Modifying Device 5 – The b3-3,https://8020bass.com/million-dollar-basslines/section1-devices-2/43-md5/,Composition,,,12,4,744
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 2),44 Connecting Device 1 – The 5-Ch-Target Device,https://8020bass.com/million-dollar-basslines/section1-devices-2/44-cd1/,Composition,,,12,4,745
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 2),45 Connecting Device 2 – The 5-Ch-Target Device,https://8020bass.com/million-dollar-basslines/section1-devices-2/45-cd2/,Composition,,,12,4,746
+lesson,8020 Bass,Million Dollar Basslines,Section 1 – Devices (Part 2),46 Two Note Devices,https://8020bass.com/million-dollar-basslines/section1-devices-2/46-2-note/,Composition,,,12,4,747
+lesson,8020 Bass,Million Dollar Basslines,Section 3 – Devices And Harmony,55. Devices and Harmony – Introduction,https://8020bass.com/million-dollar-basslines/section3-devices-harmony/55-harmony/,Composition,,,12,4,756
+lesson,8020 Bass,Million Dollar Basslines,Section 3 – Devices And Harmony,56. Two Chord Movements,https://8020bass.com/million-dollar-basslines/section3-devices-harmony/56-two-chord/,Composition,,,12,4,757
+lesson,8020 Bass,Million Dollar Basslines,Section 3 – Devices And Harmony,57. The C to F Two Chord Movement (1),https://8020bass.com/million-dollar-basslines/section3-devices-harmony/57-c-to-f/,Composition,,,12,5,758
+lesson,8020 Bass,Million Dollar Basslines,Section 3 – Devices And Harmony,57. The C to F Two Chord Movement (2),https://8020bass.com/million-dollar-basslines/section3-devices-harmony/57-c-to-f-2/,Composition,,,12,5,759
+lesson,8020 Bass,Million Dollar Basslines,Section 3 – Devices And Harmony,58. Sidebar 3 (How To Avoid Overwhelm),https://8020bass.com/million-dollar-basslines/section3-devices-harmony/58-sidebar3-2/,Composition,,,12,5,760
+lesson,8020 Bass,Million Dollar Basslines,Section 3 – Devices And Harmony,59. Introducing Common Chord Progressions,https://8020bass.com/million-dollar-basslines/section3-devices-harmony/59-introducing-ccp/,Composition,,,12,5,761
+lesson,8020 Bass,Million Dollar Basslines,Section 3 – Devices And Harmony,60. CCP 1 – I-IV-V Progressions,https://8020bass.com/million-dollar-basslines/section3-devices-harmony/60-ccp1/,Composition,,,12,5,762
+lesson,8020 Bass,Million Dollar Basslines,Section 3 – Devices And Harmony,61. CCP 2 – The I-vim-IV-V Progression,https://8020bass.com/million-dollar-basslines/section3-devices-harmony/61-ccp2/,Composition,,,12,5,763
+lesson,8020 Bass,Million Dollar Basslines,Section 3 – Devices And Harmony,62. CCP 3 – The I-bVII-IV-I Progression,https://8020bass.com/million-dollar-basslines/section3-devices-harmony/62-ccp3/,Composition,,,12,5,764
+lesson,8020 Bass,Million Dollar Basslines,Section 3 – Devices And Harmony,63. CCP 4 – The I-V7-I-I Progression,https://8020bass.com/million-dollar-basslines/section3-devices-harmony/63-ccp4/,Composition,,,12,5,765
+lesson,8020 Bass,Million Dollar Basslines,Section 3 – Devices And Harmony,64. CCP 5 – The I-IV-I-I Progression,https://8020bass.com/million-dollar-basslines/section3-devices-harmony/64-ccp5/,Composition,,,12,5,766
+lesson,8020 Bass,Million Dollar Basslines,Section 3 – Devices And Harmony,65. CCP 6 – Modal Progressions,https://8020bass.com/million-dollar-basslines/section3-devices-harmony/65-ccp6-2/,Composition,,,12,5,767
+lesson,8020 Bass,Million Dollar Basslines,Section 3 – Devices And Harmony,66. CCP 7 – The I-bIII-IV-I Progression,https://8020bass.com/million-dollar-basslines/section3-devices-harmony/66-ccp7/,Composition,,,12,5,768
+lesson,8020 Bass,Million Dollar Basslines,Section 3 – Devices And Harmony,67. CCP 8 – The I-III-IV-V7 Progression,https://8020bass.com/million-dollar-basslines/section3-devices-harmony/67-ccp8/,Composition,,,12,5,769
+lesson,8020 Bass,Million Dollar Basslines,Section 3 – Devices And Harmony,68. CCP 9 – Minor Blues Progression,https://8020bass.com/million-dollar-basslines/section3-devices-harmony/68-ccp9/,Composition,,,12,6,770
+lesson,8020 Bass,Million Dollar Basslines,Section 3 – Devices And Harmony,69. CCP 10 – The vim-V-IV-III7 or vim-V-IV-V Progression,https://8020bass.com/million-dollar-basslines/section3-devices-harmony/69-ccp10/,Composition,,,12,6,771
+lesson,8020 Bass,Million Dollar Basslines,Section 3 – Devices And Harmony,70. Analysing Bass Lines (Harmony),https://8020bass.com/million-dollar-basslines/section3-devices-harmony/70-analysing-2/,Composition,,,12,6,772
+lesson,8020 Bass,Million Dollar Basslines,Section 5 – Advanced Ideas,77. Introduction To Advanced Ideas,https://8020bass.com/million-dollar-basslines/section5-advanced-ideas/77-introduction/,Composition,,,12,6,779
+lesson,8020 Bass,Million Dollar Basslines,Section 5 – Advanced Ideas,78. Indirect Resolutions,https://8020bass.com/million-dollar-basslines/section5-advanced-ideas/78-indirect-resolutions/,Composition,,,12,6,780
+lesson,8020 Bass,Million Dollar Basslines,Section 5 – Advanced Ideas,79. Implied Chord Substitutions,https://8020bass.com/million-dollar-basslines/section5-advanced-ideas/79-implied-chord-substitutions/,Composition,,,12,6,781
+lesson,8020 Bass,Million Dollar Basslines,Section 5 – Advanced Ideas,80. Slash Chord Sequences,https://8020bass.com/million-dollar-basslines/section5-advanced-ideas/80-slash-chord-2/,Composition,,,12,6,782
+lesson,8020 Bass,Million Dollar Basslines,Section 6 – Where To Go From Here,81. The Paths Now Open To You,https://8020bass.com/million-dollar-basslines/section5-advanced-ideas-2/81-the-path/,Composition,,,12,6,783
+lesson,8020 Bass,Million Dollar Basslines,Section 6 – Where To Go From Here,82. How To Create Your Own Study Path,https://8020bass.com/million-dollar-basslines/section5-advanced-ideas-2/82-create/,Composition,,,12,6,784
+lesson,8020 Bass,Million Dollar Basslines,Section 6 – Where To Go From Here,83. Genre Or Player Specific Study Path,https://8020bass.com/million-dollar-basslines/section5-advanced-ideas-2/83-genre-player/,Composition,,,12,6,785
+lesson,8020 Bass,Million Dollar Basslines,Section 6 – Where To Go From Here,84. The 80-20 Device Method Level 1,https://8020bass.com/million-dollar-basslines/section5-advanced-ideas-2/84-devicemethod/,Composition,,,12,6,786
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #26 to #50,Song 36 Honky Tonk Love,https://8020bass.com/50-songs-level-1/50-song-learning-sequence-2/songs-36/,Songs,,,12,1,823
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #26 to #50,Song 37 Route 67,https://8020bass.com/50-songs-level-1/50-song-learning-sequence-2/songs-37/,Songs,,,12,2,824
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #26 to #50,Song 38 Sweet And Straight,https://8020bass.com/50-songs-level-1/50-song-learning-sequence-2/songs-38/,Songs,,,12,3,825
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #26 to #50,Song 39 You Are You Are,https://8020bass.com/50-songs-level-1/50-song-learning-sequence-2/songs-39/,Songs,,,12,4,826
+song,8020 Bass,50 Songs Level 1,The 50 Songs Learning Sequence – #26 to #50,Song 40 Snow Boy,https://8020bass.com/50-songs-level-1/50-song-learning-sequence-2/songs-40/,Songs,,,12,5,827

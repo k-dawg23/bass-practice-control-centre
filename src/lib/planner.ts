@@ -1,9 +1,20 @@
 import { DAY_LABELS, WEEKLY_FOCUS } from "../constants";
-import type { ContentItem, PlannedDay, ScheduleEntry } from "../types";
+import type { ContentItem, PlannedDay, PracticeSchedule, ScheduleEntry } from "../types";
+
+export function getActiveSchedule(schedules: PracticeSchedule[]) {
+  return schedules.find((schedule) => schedule.active) ?? schedules[0] ?? null;
+}
+
+export function getScheduleEntriesForSchedule(scheduleEntries: ScheduleEntry[], scheduleId: string | null) {
+  if (!scheduleId) {
+    return [];
+  }
+
+  return scheduleEntries.filter((entry) => entry.scheduleId === scheduleId);
+}
 
 export function getCurrentWeek(scheduleEntries: ScheduleEntry[], completedEntryIds: Set<string>) {
-  const plannedWeeks = scheduleEntries.map((entry) => entry.week);
-
+  const plannedWeeks = scheduleEntries.map((entry) => entry.week).filter((week): week is number => week !== null);
   const maxWeek = plannedWeeks.length > 0 ? Math.max(...plannedWeeks) : 1;
 
   for (let week = 1; week <= maxWeek; week += 1) {
@@ -27,7 +38,7 @@ export function getRecommendedEntry(
     }
 
     const item = itemsById.get(entry.itemId);
-    if (item?.type === "lesson") {
+    if (item) {
       return entry;
     }
   }

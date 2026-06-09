@@ -1,18 +1,11 @@
 import { startTransition, useEffect, useMemo, useRef, useState } from "react";
 
 import { Shell } from "./components";
-import { groupCourses, getCurrentWeek, getRecommendedEntry } from "./lib/planner";
-import { parseCsvContent } from "./lib/csv";
+import { applyCsvImport } from "./lib/csv";
+import { getActiveSchedule, getCurrentWeek, getRecommendedEntry, getScheduleEntriesForSchedule } from "./lib/planner";
 import { clearState, createDefaultState, loadState, saveState, updateDayProgress, updateProgress } from "./lib/storage";
-import {
-  CoursesView,
-  ProgressView,
-  SettingsView,
-  SongsView,
-  TodayView,
-  WeeklyPlanView,
-} from "./views";
-import type { AppState, LessonStatus, PlannedItem, ViewName } from "./types";
+import { CoursesView, ProgressView, SchedulesView, SettingsView, SongsView, TodayView, WeeklyPlanView } from "./views";
+import type { AppState, ImportMode, LessonStatus, PlannedItem, ScheduleEntry, ViewName } from "./types";
 
 function App() {
   const [activeView, setActiveView] = useState<ViewName>("today");
@@ -48,8 +41,7 @@ function App() {
         }
 
         setLoadError(error instanceof Error ? error.message : "Could not load practice data.");
-        const fallbackState = createDefaultState();
-        setAppState(fallbackState);
+        setAppState(createDefaultState());
         hasLoadedRef.current = true;
       }
     }
@@ -59,7 +51,7 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [fallbackState]);
 
   useEffect(() => {
     if (!appState || !hasLoadedRef.current) {
@@ -77,13 +69,16 @@ function App() {
   }, [appState]);
 
   const state = appState ?? fallbackState;
-
   const completedEntryIds = useMemo(() => new Set(state.completedEntryIds), [state.completedEntryIds]);
-
   const itemsById = useMemo(() => new Map(state.items.map((item) => [item.id, item])), [state.items]);
+  const activeSchedule = useMemo(() => getActiveSchedule(state.schedules), [state.schedules]);
+  const activeScheduleEntries = useMemo(
+    () => getScheduleEntriesForSchedule(state.scheduleEntries, activeSchedule?.id ?? null),
+    [activeSchedule?.id, state.scheduleEntries],
+  );
   const plannedItems = useMemo<PlannedItem[]>(
     () =>
-      state.scheduleEntries
+      activeScheduleEntries
         .map((entry) => {
           const item = itemsById.get(entry.itemId);
           if (!item) {
@@ -92,25 +87,24 @@ function App() {
 
           return {
             entryId: entry.id,
+            scheduleId: entry.scheduleId,
             item,
             week: entry.week,
             day: entry.day,
             sortOrder: entry.sortOrder,
+            practiceFocus: entry.practiceFocus,
+            targetMinutes: entry.targetMinutes,
           };
         })
         .filter((entry): entry is PlannedItem => entry !== null),
-    [itemsById, state.scheduleEntries],
+    [activeScheduleEntries, itemsById],
   );
-  const currentWeek = useMemo(
-    () => getCurrentWeek(state.scheduleEntries, completedEntryIds),
-    [state.scheduleEntries, completedEntryIds],
-  );
+  const currentWeek = useMemo(() => getCurrentWeek(activeScheduleEntries, completedEntryIds), [activeScheduleEntries, completedEntryIds]);
   const recommendedEntry = useMemo(
-    () => getRecommendedEntry(itemsById, state.scheduleEntries, completedEntryIds),
-    [itemsById, state.scheduleEntries, completedEntryIds],
+    () => getRecommendedEntry(itemsById, activeScheduleEntries, completedEntryIds),
+    [itemsById, activeScheduleEntries, completedEntryIds],
   );
   const recommendedItem = recommendedEntry ? itemsById.get(recommendedEntry.itemId) ?? null : null;
-  const groupedCourses = useMemo(() => groupCourses(state.items), [state.items]);
   const songs = useMemo(() => state.items.filter((item) => item.type === "song"), [state.items]);
   const weekItems = useMemo(
     () =>
@@ -120,7 +114,7 @@ function App() {
     [plannedItems, currentWeek],
   );
   const todayNumber = getTodayNumber();
-  const todayKey = `${currentWeek}-${todayNumber}`;
+  const todayKey = `${activeSchedule?.id ?? "none"}:${currentWeek}-${todayNumber}`;
   const dayProgress = state.dayProgress[todayKey] ?? { completedChecklist: [], notes: "" };
   const todayPracticeItems = useMemo(() => {
     const items = weekItems.filter((item) => item.day === todayNumber);
@@ -159,7 +153,6 @@ function App() {
   const setStatus = (itemId: string, status: LessonStatus) => {
     setAppState((current) => {
       const safeCurrent = current ?? fallbackState;
-
       return {
         ...safeCurrent,
         progressById: updateProgress(safeCurrent.progressById, itemId, {
@@ -198,7 +191,6 @@ function App() {
   const setItemNotes = (itemId: string, notes: string) => {
     setAppState((current) => {
       const safeCurrent = current ?? fallbackState;
-
       return {
         ...safeCurrent,
         progressById: updateProgress(safeCurrent.progressById, itemId, { notes }),
@@ -209,7 +201,6 @@ function App() {
   const markPractised = (itemId: string) => {
     setAppState((current) => {
       const safeCurrent = current ?? fallbackState;
-
       return {
         ...safeCurrent,
         progressById: updateProgress(safeCurrent.progressById, itemId, {
@@ -219,14 +210,21 @@ function App() {
     });
   };
 
+  const toggleFavourite = (itemId: string) => {
+    setAppState((current) => {
+      const safeCurrent = current ?? fallbackState;
+      return {
+        ...safeCurrent,
+        items: safeCurrent.items.map((item) => (item.id === itemId ? { ...item, isFavourite: !item.isFavourite } : item)),
+      };
+    });
+  };
+
   const toggleChecklist = (entry: string) => {
     setAppState((current) => {
       const safeCurrent = current ?? fallbackState;
       const existing = safeCurrent.dayProgress[todayKey]?.completedChecklist ?? [];
-      const completedChecklist = existing.includes(entry)
-        ? existing.filter((item) => item !== entry)
-        : [...existing, entry];
-
+      const completedChecklist = existing.includes(entry) ? existing.filter((item) => item !== entry) : [...existing, entry];
       return {
         ...safeCurrent,
         dayProgress: updateDayProgress(safeCurrent.dayProgress, todayKey, { completedChecklist }),
@@ -237,7 +235,6 @@ function App() {
   const setDayNotes = (notes: string) => {
     setAppState((current) => {
       const safeCurrent = current ?? fallbackState;
-
       return {
         ...safeCurrent,
         dayProgress: updateDayProgress(safeCurrent.dayProgress, todayKey, { notes }),
@@ -245,23 +242,19 @@ function App() {
     });
   };
 
-  const importFile = (file: File) => {
+  const importFile = (file: File, mode: ImportMode) => {
     const reader = new FileReader();
     reader.onload = () => {
       const text = typeof reader.result === "string" ? reader.result : "";
       startTransition(() => {
-        const imported = parseCsvContent(text, file.name, state.progressById);
         setAppState((current) => {
           const safeCurrent = current ?? fallbackState;
-
-          return {
-            ...safeCurrent,
-            items: imported.items,
-            scheduleEntries: imported.scheduleEntries,
-            progressById: imported.progressById,
-            completedEntryIds: [],
-            importSummary: imported.summary,
-          };
+          return applyCsvImport({
+            csvText: text,
+            source: file.name,
+            mode,
+            state: safeCurrent,
+          });
         });
       });
     };
@@ -281,18 +274,169 @@ function App() {
       });
   };
 
+  const createSchedule = (name: string, description: string) => {
+    setAppState((current) => {
+      const safeCurrent = current ?? fallbackState;
+      const timestamp = new Date().toISOString();
+      const nextSchedule = {
+        id: `schedule:${timestamp}`,
+        name,
+        description,
+        active: false,
+        createdAt: timestamp,
+        updatedAt: timestamp,
+      };
+      return {
+        ...safeCurrent,
+        schedules: [...safeCurrent.schedules, nextSchedule],
+      };
+    });
+  };
+
+  const updateSchedule = (scheduleId: string, patch: { name: string; description: string }) => {
+    setAppState((current) => {
+      const safeCurrent = current ?? fallbackState;
+      return {
+        ...safeCurrent,
+        schedules: safeCurrent.schedules.map((schedule) =>
+          schedule.id === scheduleId ? { ...schedule, ...patch, updatedAt: new Date().toISOString() } : schedule,
+        ),
+      };
+    });
+  };
+
+  const setActiveScheduleId = (scheduleId: string) => {
+    setAppState((current) => {
+      const safeCurrent = current ?? fallbackState;
+      return {
+        ...safeCurrent,
+        schedules: safeCurrent.schedules.map((schedule) => ({
+          ...schedule,
+          active: schedule.id === scheduleId,
+          updatedAt: schedule.id === scheduleId ? new Date().toISOString() : schedule.updatedAt,
+        })),
+      };
+    });
+  };
+
+  const upsertScheduleEntry = (
+    scheduleId: string,
+    itemId: string,
+    patch: { week: number | null; day: number | null; sortOrder: number; practiceFocus: string; targetMinutes: number | null },
+  ) => {
+    setAppState((current) => {
+      const safeCurrent = current ?? fallbackState;
+      const existingIndex = safeCurrent.scheduleEntries.findIndex(
+        (entry) =>
+          entry.scheduleId === scheduleId &&
+          entry.itemId === itemId &&
+          entry.week === patch.week &&
+          entry.day === patch.day &&
+          entry.sortOrder === patch.sortOrder,
+      );
+      if (existingIndex >= 0) {
+        const nextEntries = [...safeCurrent.scheduleEntries];
+        nextEntries[existingIndex] = { ...nextEntries[existingIndex], ...patch };
+        return { ...safeCurrent, scheduleEntries: nextEntries };
+      }
+
+      const nextEntry: ScheduleEntry = {
+        id: `${scheduleId}::${itemId}::${patch.week ?? "x"}:${patch.day ?? "x"}:${patch.sortOrder}:${Date.now()}`,
+        scheduleId,
+        itemId,
+        week: patch.week,
+        day: patch.day,
+        sortOrder: patch.sortOrder,
+        practiceFocus: patch.practiceFocus,
+        targetMinutes: patch.targetMinutes,
+      };
+
+      return {
+        ...safeCurrent,
+        scheduleEntries: [...safeCurrent.scheduleEntries, nextEntry],
+      };
+    });
+  };
+
+  const removeScheduleEntry = (entryId: string) => {
+    setAppState((current) => {
+      const safeCurrent = current ?? fallbackState;
+      return {
+        ...safeCurrent,
+        scheduleEntries: safeCurrent.scheduleEntries.filter((entry) => entry.id !== entryId),
+        completedEntryIds: safeCurrent.completedEntryIds.filter((id) => id !== entryId),
+      };
+    });
+  };
+
+  const moveScheduleEntry = (entryId: string, direction: -1 | 1) => {
+    setAppState((current) => {
+      const safeCurrent = current ?? fallbackState;
+      const index = safeCurrent.scheduleEntries.findIndex((entry) => entry.id === entryId);
+      if (index < 0) {
+        return safeCurrent;
+      }
+      const nextEntries = [...safeCurrent.scheduleEntries];
+      const entry = nextEntries[index];
+      const sibling = nextEntries.find(
+        (candidate) =>
+          candidate.id !== entry.id &&
+          candidate.scheduleId === entry.scheduleId &&
+          candidate.week === entry.week &&
+          candidate.day === entry.day &&
+          candidate.sortOrder === entry.sortOrder + direction,
+      );
+      if (sibling) {
+        sibling.sortOrder -= direction;
+      }
+      nextEntries[index] = { ...entry, sortOrder: Math.max(0, entry.sortOrder + direction) };
+      return { ...safeCurrent, scheduleEntries: nextEntries };
+    });
+  };
+
+  const logPractice = (
+    itemId: string,
+    scheduleId: string | null,
+    payload: { date: string; minutesPractised: number | null; notes: string; completionStatus: LessonStatus },
+  ) => {
+    setAppState((current) => {
+      const safeCurrent = current ?? fallbackState;
+      return {
+        ...safeCurrent,
+        progressById: updateProgress(safeCurrent.progressById, itemId, {
+          status: payload.completionStatus,
+          lastPractised: payload.date,
+        }),
+        practiceHistory: [
+          {
+            id: `history:${Date.now()}`,
+            date: payload.date,
+            itemId,
+            scheduleId,
+            minutesPractised: payload.minutesPractised,
+            notes: payload.notes,
+            completionStatus: payload.completionStatus,
+            createdAt: new Date().toISOString(),
+          },
+          ...safeCurrent.practiceHistory,
+        ],
+      };
+    });
+  };
+
   return (
     <Shell activeView={activeView} setActiveView={setActiveView}>
       {loadError ? <div className="banner warning">{loadError} Using bundled sample data for now.</div> : null}
       {saveError ? <div className="banner error">{saveError} Your latest changes may not be written to disk yet.</div> : null}
+
       {activeView === "today" ? (
         <TodayView
+          activeSchedule={activeSchedule}
           recommendedEntryId={recommendedEntry?.id ?? null}
           recommendedItem={recommendedItem}
           weekItems={weekItems}
           selectedFocusEntryId={selectedFocusEntryId}
           currentWeek={currentWeek}
-          todayKey={todayKey}
           dayProgress={dayProgress}
           appState={state}
           completedEntryIds={completedEntryIds}
@@ -301,11 +445,7 @@ function App() {
             if (todayPracticeItems.length === 0) {
               return;
             }
-
-            const currentIndex = Math.max(
-              0,
-              todayPracticeItems.findIndex((item) => item.entryId === selectedFocusEntryId),
-            );
+            const currentIndex = Math.max(0, todayPracticeItems.findIndex((item) => item.entryId === selectedFocusEntryId));
             const nextIndex = (currentIndex + direction + todayPracticeItems.length) % todayPracticeItems.length;
             setSelectedFocusEntryId(todayPracticeItems[nextIndex].entryId);
           }}
@@ -314,11 +454,14 @@ function App() {
           onStatusChange={setEntryStatus}
           onItemNotesChange={setItemNotes}
           onMarkPractised={markPractised}
+          onToggleFavourite={toggleFavourite}
+          onLogPractice={logPractice}
         />
       ) : null}
 
       {activeView === "weekly-plan" ? (
         <WeeklyPlanView
+          activeSchedule={activeSchedule}
           plannedItems={plannedItems}
           currentWeek={currentWeek}
           selectedWeek={selectedWeek}
@@ -328,16 +471,20 @@ function App() {
           onStatusChange={setEntryStatus}
           onItemNotesChange={setItemNotes}
           onMarkPractised={markPractised}
+          onToggleFavourite={toggleFavourite}
+          onLogPractice={logPractice}
         />
       ) : null}
 
       {activeView === "courses" ? (
         <CoursesView
-          groupedCourses={groupedCourses}
+          items={state.items}
           progressById={state.progressById}
           onStatusChange={setStatus}
           onItemNotesChange={setItemNotes}
           onMarkPractised={markPractised}
+          onToggleFavourite={toggleFavourite}
+          onLogPractice={logPractice}
         />
       ) : null}
 
@@ -348,6 +495,23 @@ function App() {
           onStatusChange={setStatus}
           onItemNotesChange={setItemNotes}
           onMarkPractised={markPractised}
+          onToggleFavourite={toggleFavourite}
+          onLogPractice={logPractice}
+        />
+      ) : null}
+
+      {activeView === "schedules" ? (
+        <SchedulesView
+          schedules={state.schedules}
+          activeScheduleId={activeSchedule?.id ?? null}
+          items={state.items}
+          scheduleEntries={plannedItems}
+          onCreateSchedule={createSchedule}
+          onUpdateSchedule={updateSchedule}
+          onSetActiveSchedule={setActiveScheduleId}
+          onUpsertScheduleEntry={upsertScheduleEntry}
+          onRemoveScheduleEntry={removeScheduleEntry}
+          onMoveScheduleEntry={moveScheduleEntry}
         />
       ) : null}
 
@@ -357,12 +521,12 @@ function App() {
           plannedItems={plannedItems}
           progressById={state.progressById}
           completedEntryIds={completedEntryIds}
+          practiceHistory={state.practiceHistory}
+          schedules={state.schedules}
         />
       ) : null}
 
-      {activeView === "settings" ? (
-        <SettingsView importSummary={state.importSummary} onImportFile={importFile} onReset={resetLocalData} />
-      ) : null}
+      {activeView === "settings" ? <SettingsView importSummary={state.importSummary} onImportFile={importFile} onReset={resetLocalData} /> : null}
     </Shell>
   );
 }

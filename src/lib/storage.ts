@@ -1,20 +1,117 @@
 import { SAMPLE_CSV } from "../data/sampleCsv";
-import { parseCsvContent } from "./csv";
-import type { AppState, ContentItem, DayProgress, ItemProgress, ScheduleEntry } from "../types";
+import LEGACY_SCHEDULE_CSV from "../data/legacy-schedule.csv?raw";
+import { applyCsvImport, parseCsvContent } from "./csv";
+import type {
+  AppState,
+  ContentItem,
+  DayProgress,
+  ItemProgress,
+  PracticeHistoryEntry,
+  PracticeSchedule,
+  ScheduleEntry,
+} from "../types";
 
 const API_BASE = import.meta.env.DEV ? "http://127.0.0.1:8787" : "";
 const STATE_ENDPOINT = `${API_BASE}/api/state`;
 
-export function createDefaultState(): AppState {
-  const imported = parseCsvContent(SAMPLE_CSV, "Bundled sample CSV", {});
+const DEFAULT_SCHEDULE_ID = "schedule:default-import";
+
+type LegacyContentItem = ContentItem & {
+  week?: number | null;
+  day?: number | null;
+  sortOrder?: number;
+  tags?: string[];
+  isFavourite?: boolean;
+};
+
+type LegacyAppState = Omit<AppState, "schedules" | "scheduleEntries" | "practiceHistory" | "items"> & {
+  items: LegacyContentItem[];
+  schedules?: PracticeSchedule[];
+  scheduleEntries?: Array<
+    Omit<ScheduleEntry, "scheduleId" | "practiceFocus" | "targetMinutes"> & {
+      scheduleId?: string;
+      practiceFocus?: string;
+      targetMinutes?: number | null;
+    }
+  >;
+  practiceHistory?: PracticeHistoryEntry[];
+  completedEntryIds?: string[];
+};
+
+function inferSortOrder(item: LegacyContentItem, index: number): number {
+  if (typeof item.sortOrder === "number" && Number.isFinite(item.sortOrder)) {
+    return item.sortOrder;
+  }
+
+  const songMatch = item.lessonTitle.match(/^Song\s+(\d+)\b/i);
+  if (songMatch) {
+    return Number(songMatch[1]);
+  }
+
+  const numberedMatch = item.lessonTitle.match(/^(?:L|Lesson|Day|Unit)\s*[- ]?(\d+)\b/i);
+  if (numberedMatch) {
+    return Number(numberedMatch[1]);
+  }
+
+  return index;
+}
+
+function normalizeItem(item: LegacyContentItem, index: number): ContentItem {
+  const tags = Array.isArray(item.tags) && item.tags.length > 0 ? item.tags : [item.skillArea || (item.type === "song" ? "Songs" : "General")];
   return {
-    items: imported.items,
-    scheduleEntries: imported.scheduleEntries,
-    progressById: imported.progressById,
+    ...item,
+    sortOrder: inferSortOrder(item, index),
+    tags,
+    skillArea: item.skillArea || tags[0],
+    isFavourite: Boolean(item.isFavourite),
+  };
+}
+
+function buildDefaultSchedule(now: string): PracticeSchedule {
+  return {
+    id: DEFAULT_SCHEDULE_ID,
+    name: "Imported Schedule",
+    description: "Migrated from the original single V1 plan.",
+    active: true,
+    createdAt: now,
+    updatedAt: now,
+  };
+}
+
+function slugify(value: string) {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function normalizeUrl(value: string) {
+  return value.trim().replace(/\/+$/g, "").toLowerCase();
+}
+
+function getCompositeKey(item: Pick<ContentItem, "type" | "site" | "course" | "module" | "lessonTitle">) {
+  return [item.type, item.site, item.course, item.module, item.lessonTitle].map((value) => slugify(value)).join("|");
+}
+
+export function createDefaultState(): AppState {
+  const emptyState: AppState = {
+    items: [],
+    schedules: [],
+    scheduleEntries: [],
+    progressById: {},
     completedEntryIds: [],
     dayProgress: {},
-    importSummary: imported.summary,
+    practiceHistory: [],
+    importSummary: null,
   };
+
+  return applyCsvImport({
+    csvText: SAMPLE_CSV,
+    source: "Bundled sample CSV",
+    mode: "replace",
+    state: emptyState,
+  });
 }
 
 export async function loadState(): Promise<AppState | null> {
@@ -55,78 +152,142 @@ export async function clearState() {
   }
 }
 
-type LegacyContentItem = ContentItem & {
-  week?: number | null;
-  day?: number | null;
-  sortOrder?: number;
-};
+function normalizeSchedules(schedules: PracticeSchedule[] | undefined, fallbackTimestamp: string) {
+  const base = Array.isArray(schedules) && schedules.length > 0 ? schedules : [buildDefaultSchedule(fallbackTimestamp)];
+  const activeId = base.find((schedule) => schedule.active)?.id ?? base[0].id;
 
-type LegacyAppState = Omit<AppState, "scheduleEntries" | "items"> & {
-  items: LegacyContentItem[];
-  scheduleEntries?: ScheduleEntry[];
-  completedEntryIds?: string[];
-};
-
-function inferSortOrder(item: LegacyContentItem, index: number): number {
-  if (typeof item.sortOrder === "number" && Number.isFinite(item.sortOrder)) {
-    return item.sortOrder;
-  }
-
-  const songMatch = item.lessonTitle.match(/^Song\s+(\d+)\b/i);
-  if (songMatch) {
-    return Number(songMatch[1]);
-  }
-
-  const numberedMatch = item.lessonTitle.match(/^(?:L|Lesson|Day|Unit)\s*[- ]?(\d+)\b/i);
-  if (numberedMatch) {
-    return Number(numberedMatch[1]);
-  }
-
-  return index;
+  return base.map((schedule, index) => ({
+    id: schedule.id || `${DEFAULT_SCHEDULE_ID}-${index + 1}`,
+    name: schedule.name || `Schedule ${index + 1}`,
+    description: schedule.description || "",
+    active: schedule.id === activeId || (!schedule.id && index === 0),
+    createdAt: schedule.createdAt || fallbackTimestamp,
+    updatedAt: schedule.updatedAt || fallbackTimestamp,
+  }));
 }
 
-function normalizeState(state: AppState | LegacyAppState): AppState {
-  if ("scheduleEntries" in state && Array.isArray(state.scheduleEntries)) {
-    const normalizedItems = (state.items as LegacyContentItem[])
-      .map((item, index) => ({
-        ...item,
-        sortOrder: inferSortOrder(item, index),
-      }))
-      .sort((left, right) => left.sortOrder - right.sortOrder || left.lessonTitle.localeCompare(right.lessonTitle));
+function normalizeScheduleEntries(
+  state: AppState | LegacyAppState,
+  items: ContentItem[],
+  schedules: PracticeSchedule[],
+): ScheduleEntry[] {
+  const fallbackScheduleId = schedules.find((schedule) => schedule.active)?.id ?? schedules[0].id;
+  const itemIds = new Set(items.map((item) => item.id));
 
-    return {
-      ...(state as AppState),
-      items: normalizedItems,
-      completedEntryIds: Array.isArray((state as AppState).completedEntryIds) ? (state as AppState).completedEntryIds : [],
-    };
+  if (Array.isArray((state as LegacyAppState).scheduleEntries)) {
+    return ((state as LegacyAppState).scheduleEntries ?? [])
+      .filter((entry) => itemIds.has(entry.itemId))
+      .map((entry) => ({
+        id: entry.id,
+        scheduleId: entry.scheduleId || fallbackScheduleId,
+        itemId: entry.itemId,
+        week: entry.week ?? null,
+        day: entry.day ?? null,
+        sortOrder: typeof entry.sortOrder === "number" ? entry.sortOrder : 0,
+        practiceFocus: entry.practiceFocus || "",
+        targetMinutes: typeof entry.targetMinutes === "number" ? entry.targetMinutes : null,
+      }));
   }
 
-  const legacyItems = state.items as LegacyContentItem[];
-  const itemsById = new Map<string, ContentItem>();
-  for (const [index, legacyItem] of legacyItems.entries()) {
-    const { week: _week, day: _day, sortOrder: _sortOrder, ...item } = legacyItem;
-    if (!itemsById.has(item.id)) {
-      itemsById.set(item.id, {
-        ...item,
-        sortOrder: inferSortOrder(legacyItem, index),
-      });
-    }
-  }
-  const scheduleEntries: ScheduleEntry[] = legacyItems
+  const legacyItems = (state as LegacyAppState).items;
+  return legacyItems
     .filter((item) => item.week !== null && item.week !== undefined)
     .map((item, index) => ({
-      id: `${item.id}::${item.week}:${item.day ?? "x"}:${item.sortOrder ?? index}:${index + 1}`,
+      id: `${fallbackScheduleId}::${item.id}::${item.week}:${item.day ?? "x"}:${item.sortOrder ?? index}`,
+      scheduleId: fallbackScheduleId,
       itemId: item.id,
-      week: item.week as number,
+      week: item.week ?? null,
       day: item.day ?? null,
       sortOrder: inferSortOrder(item, index),
+      practiceFocus: "",
+      targetMinutes: item.estimatedMinutes ?? null,
     }));
+}
+
+function recoverScheduleEntries(items: ContentItem[], schedules: PracticeSchedule[]) {
+  const fallbackScheduleId = schedules.find((schedule) => schedule.active)?.id ?? schedules[0]?.id;
+  if (!fallbackScheduleId || items.length === 0) {
+    return [];
+  }
+
+  const byUrl = new Map(items.map((item) => [normalizeUrl(item.url), item.id]));
+  const byComposite = new Map(items.map((item) => [getCompositeKey(item), item.id]));
+  const parsed = parseCsvContent(LEGACY_SCHEDULE_CSV);
+
+  return parsed.rows
+    .filter((row) => row.schedulePlacement)
+    .map((row) => {
+      const matchedItemId =
+        byUrl.get(normalizeUrl(row.item.url)) ??
+        byComposite.get(getCompositeKey(row.item)) ??
+        null;
+
+      if (!matchedItemId || !row.schedulePlacement) {
+        return null;
+      }
+
+      return {
+        id: `${fallbackScheduleId}::${matchedItemId}::${row.schedulePlacement.week ?? "x"}:${row.schedulePlacement.day ?? "x"}:${row.schedulePlacement.sortOrder}:${row.rowNumber}`,
+        scheduleId: fallbackScheduleId,
+        itemId: matchedItemId,
+        week: row.schedulePlacement.week,
+        day: row.schedulePlacement.day,
+        sortOrder: row.schedulePlacement.sortOrder,
+        practiceFocus: row.schedulePlacement.practiceFocus,
+        targetMinutes: row.schedulePlacement.targetMinutes,
+      };
+    })
+    .filter((entry): entry is ScheduleEntry => entry !== null);
+}
+
+function normalizeImportSummary(state: AppState | LegacyAppState) {
+  if (!state.importSummary) {
+    return null;
+  }
+
+  const summary = state.importSummary as LegacyAppState["importSummary"] & {
+    rowsProcessed?: number;
+    addedCount?: number;
+    updatedCount?: number;
+    invalidCount?: number;
+    scheduledCount?: number;
+    unscheduledCount?: number;
+    importedCount?: number;
+  };
 
   return {
-    ...state,
-    items: [...itemsById.values()].sort((left, right) => left.sortOrder - right.sortOrder || left.lessonTitle.localeCompare(right.lessonTitle)),
+    mode: "merge" as const,
+    rowsProcessed: summary.rowsProcessed ?? ((summary.importedCount ?? 0) + summary.skippedCount),
+    addedCount: summary.addedCount ?? summary.importedCount ?? 0,
+    updatedCount: summary.updatedCount ?? 0,
+    skippedCount: summary.skippedCount,
+    invalidCount: summary.invalidCount ?? summary.errors.length,
+    scheduledCount: summary.scheduledCount ?? 0,
+    unscheduledCount: summary.unscheduledCount ?? 0,
+    errors: summary.errors,
+    importedAt: summary.importedAt,
+    source: summary.source,
+  };
+}
+
+export function normalizeState(state: AppState | LegacyAppState): AppState {
+  const now = new Date().toISOString();
+  const items = (state.items as LegacyContentItem[])
+    .map((item, index) => normalizeItem(item, index))
+    .sort((left, right) => left.sortOrder - right.sortOrder || left.lessonTitle.localeCompare(right.lessonTitle));
+  const schedules = normalizeSchedules((state as LegacyAppState).schedules, now);
+  const normalizedEntries = normalizeScheduleEntries(state, items, schedules);
+  const scheduleEntries = normalizedEntries.length > 0 ? normalizedEntries : recoverScheduleEntries(items, schedules);
+
+  return {
+    items,
+    schedules,
     scheduleEntries,
+    progressById: state.progressById ?? {},
     completedEntryIds: Array.isArray(state.completedEntryIds) ? state.completedEntryIds : [],
+    dayProgress: state.dayProgress ?? {},
+    practiceHistory: Array.isArray((state as LegacyAppState).practiceHistory) ? [...((state as LegacyAppState).practiceHistory ?? [])] : [],
+    importSummary: normalizeImportSummary(state),
   };
 }
 

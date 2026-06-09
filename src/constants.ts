@@ -1,7 +1,5 @@
 import type { LessonStatus, ViewName, WeeklyFocus } from "./types";
 
-export const STORAGE_KEY = "bass-practice-control-centre:v1";
-
 export const STATUS_OPTIONS: Array<{ value: LessonStatus; label: string }> = [
   { value: "not-started", label: "Not started" },
   { value: "in-progress", label: "In progress" },
@@ -13,7 +11,8 @@ export const VIEW_LABELS: Record<ViewName, string> = {
   "weekly-plan": "Weekly Plan",
   courses: "Courses",
   songs: "Songs",
-  progress: "Progress",
+  schedules: "Schedules",
+  progress: "Progress / History",
   settings: "Import / Settings",
 };
 
