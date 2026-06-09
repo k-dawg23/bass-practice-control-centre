@@ -76,6 +76,29 @@ function App() {
     () => getScheduleEntriesForSchedule(state.scheduleEntries, activeSchedule?.id ?? null),
     [activeSchedule?.id, state.scheduleEntries],
   );
+  const allPlannedItems = useMemo<PlannedItem[]>(
+    () =>
+      state.scheduleEntries
+        .map((entry) => {
+          const item = itemsById.get(entry.itemId);
+          if (!item) {
+            return null;
+          }
+
+          return {
+            entryId: entry.id,
+            scheduleId: entry.scheduleId,
+            item,
+            week: entry.week,
+            day: entry.day,
+            sortOrder: entry.sortOrder,
+            practiceFocus: entry.practiceFocus,
+            targetMinutes: entry.targetMinutes,
+          };
+        })
+        .filter((entry): entry is PlannedItem => entry !== null),
+    [itemsById, state.scheduleEntries],
+  );
   const plannedItems = useMemo<PlannedItem[]>(
     () =>
       activeScheduleEntries
@@ -358,6 +381,19 @@ function App() {
     });
   };
 
+  const updateScheduleEntry = (
+    entryId: string,
+    patch: Partial<{ week: number | null; day: number | null; sortOrder: number; practiceFocus: string; targetMinutes: number | null }>,
+  ) => {
+    setAppState((current) => {
+      const safeCurrent = current ?? fallbackState;
+      return {
+        ...safeCurrent,
+        scheduleEntries: safeCurrent.scheduleEntries.map((entry) => (entry.id === entryId ? { ...entry, ...patch } : entry)),
+      };
+    });
+  };
+
   const removeScheduleEntry = (entryId: string) => {
     setAppState((current) => {
       const safeCurrent = current ?? fallbackState;
@@ -391,6 +427,41 @@ function App() {
       }
       nextEntries[index] = { ...entry, sortOrder: Math.max(0, entry.sortOrder + direction) };
       return { ...safeCurrent, scheduleEntries: nextEntries };
+    });
+  };
+
+  const clearScheduleDay = (scheduleId: string, week: number, day: number) => {
+    setAppState((current) => {
+      const safeCurrent = current ?? fallbackState;
+      const removedIds = new Set(
+        safeCurrent.scheduleEntries
+          .filter((entry) => entry.scheduleId === scheduleId && entry.week === week && entry.day === day)
+          .map((entry) => entry.id),
+      );
+
+      return {
+        ...safeCurrent,
+        scheduleEntries: safeCurrent.scheduleEntries.filter((entry) => !removedIds.has(entry.id)),
+        completedEntryIds: safeCurrent.completedEntryIds.filter((entryId) => !removedIds.has(entryId)),
+      };
+    });
+  };
+
+  const renumberScheduleDay = (scheduleId: string, week: number, day: number) => {
+    setAppState((current) => {
+      const safeCurrent = current ?? fallbackState;
+      const orderedIds = safeCurrent.scheduleEntries
+        .filter((entry) => entry.scheduleId === scheduleId && entry.week === week && entry.day === day)
+        .sort((left, right) => left.sortOrder - right.sortOrder || left.itemId.localeCompare(right.itemId))
+        .map((entry) => entry.id);
+
+      return {
+        ...safeCurrent,
+        scheduleEntries: safeCurrent.scheduleEntries.map((entry) => {
+          const nextIndex = orderedIds.indexOf(entry.id);
+          return nextIndex >= 0 ? { ...entry, sortOrder: nextIndex + 1 } : entry;
+        }),
+      };
     });
   };
 
@@ -505,13 +576,17 @@ function App() {
           schedules={state.schedules}
           activeScheduleId={activeSchedule?.id ?? null}
           items={state.items}
-          scheduleEntries={plannedItems}
+          scheduleEntries={allPlannedItems}
+          progressById={state.progressById}
           onCreateSchedule={createSchedule}
           onUpdateSchedule={updateSchedule}
           onSetActiveSchedule={setActiveScheduleId}
           onUpsertScheduleEntry={upsertScheduleEntry}
+          onUpdateScheduleEntry={updateScheduleEntry}
           onRemoveScheduleEntry={removeScheduleEntry}
           onMoveScheduleEntry={moveScheduleEntry}
+          onClearScheduleDay={clearScheduleDay}
+          onRenumberScheduleDay={renumberScheduleDay}
         />
       ) : null}
 

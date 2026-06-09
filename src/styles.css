@@ -866,6 +866,244 @@ code {
   color: #8f2e24;
 }
 
+.schedule-page {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.schedule-management-bar p,
+.schedule-builder-toolbar p,
+.overlay-header p,
+.library-result-card p,
+.day-group-header span,
+.scheduled-item-card p,
+.scheduled-item-meta span {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+.schedule-grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.schedule-card.compact {
+  padding: 0.9rem;
+}
+
+.schedule-card-header {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.schedule-inline-edit {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0.85rem;
+}
+
+.schedule-card-badges,
+.schedule-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.schedule-card-badges {
+  align-items: center;
+  align-self: flex-start;
+  flex: 0 0 auto;
+}
+
+.pill.compact,
+.ghost-button.compact {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.82rem;
+  line-height: 1;
+}
+
+.schedule-card-actions {
+  margin-top: 0.8rem;
+}
+
+.schedule-count {
+  font-size: 0.9rem;
+}
+
+.schedule-builder-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.schedule-builder-toolbar {
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(22, 53, 84, 0.1);
+  border-radius: var(--radius-md);
+  background: rgba(22, 53, 84, 0.03);
+}
+
+.week-groups,
+.day-group-list,
+.overlay-results {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.library-result-card,
+.day-group,
+.scheduled-item-card,
+.overlay-panel {
+  border: 1px solid rgba(22, 53, 84, 0.1);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.library-result-card {
+  padding: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.detail-drawer-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.day-group-actions,
+.scheduled-item-actions,
+.detail-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.week-group {
+  border: 1px solid rgba(22, 53, 84, 0.1);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.48);
+  overflow: hidden;
+}
+
+.week-group summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  font-weight: 700;
+}
+
+.week-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.week-group-body {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0 1rem 1rem;
+}
+
+.day-groups-grid {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.day-group {
+  padding: 0;
+  overflow: hidden;
+}
+
+.day-group.active {
+  border-color: rgba(72, 119, 177, 0.35);
+  box-shadow: 0 0 0 1px rgba(72, 119, 177, 0.18) inset;
+}
+
+.day-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.8rem 0.85rem;
+  background: rgba(22, 53, 84, 0.06);
+  border-bottom: 1px solid rgba(22, 53, 84, 0.08);
+}
+
+.day-group-header strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.scheduled-item-card {
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.65rem;
+  margin: 0.75rem;
+}
+
+.scheduled-item-card-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.scheduled-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.empty-slot {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.9rem 0.85rem;
+}
+
+.overlay-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+}
+
+.overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 20, 36, 0.52);
+}
+
+.overlay-panel {
+  position: relative;
+  width: min(980px, 100%);
+  max-height: calc(100vh - 4rem);
+  overflow: auto;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.overlay-panel.narrow {
+  width: min(720px, 100%);
+}
+
+.overlay-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
 @media (max-width: 900px) {
   .scheduled-item-row {
     flex-direction: column;
@@ -873,5 +1111,20 @@ code {
 
   .toggle-field {
     padding-top: 0.35rem;
+  }
+
+  .schedule-inline-edit,
+  .detail-drawer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .library-result-card,
+  .scheduled-item-card-topline,
+  .overlay-header {
+    flex-direction: column;
+  }
+
+  .overlay-shell {
+    padding: 1rem 0.75rem;
   }
 }
